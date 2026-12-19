@@ -7,167 +7,330 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lernplaner">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#2f5fd0">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <style>
-:root{--bg:#f4f4f1;--fg:#1c1c1a;--cd:#fff;--mu:#6c6c66;--ac:#2f5fd0;--on:#fff;--bd:#e0e0da;--rd:#d33}
-@media(prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececea;--cd:#1e1e22;--mu:#9a9a94;--ac:#7ea2ff;--on:#10131c;--bd:#32323a;--rd:#ff6b6b}}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 84px);max-width:720px;margin:auto}
-h1{font-size:24px;margin:6px 0 2px}h2{font-size:15px;color:var(--mu);margin:20px 0 8px;font-weight:600}
-.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.card.p{opacity:.55}.tap{cursor:pointer}
-.d{float:right;font-weight:700;color:var(--ac)}.m{color:var(--mu);font-size:14px}
-input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:0 0 8px}
-button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:var(--on);margin:4px 6px 0 0}
-button.s{background:transparent;color:var(--fg);border:1px solid var(--bd)}button.r{background:transparent;color:var(--rd);border:1px solid var(--bd)}
-button:disabled{opacity:.5}
-pre{white-space:pre-wrap;word-wrap:break-word;font:inherit;margin:8px 0 0}
-#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
-#nav button{flex:1;margin:0;background:none;color:var(--mu);border-radius:10px;display:flex;flex-direction:column;align-items:center;padding:6px 0;font-size:20px}
-#nav button small{font-size:11px}#nav button.on{color:var(--ac)}
-#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:5}
-#sh{background:var(--bg);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px calc(env(safe-area-inset-bottom) + 20px);max-width:720px;margin:auto}
-.err{color:var(--rd);font-size:14px;margin-top:6px}
+:root{--bg:#000;--cd:#121215;--bd:#222228;--fg:#f2f2f5;--mu:#8b8b96;--ac:#6366f1;--g:linear-gradient(135deg,#6366f1,#3b82f6);--rd:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#000}
+body{color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 96px);max-width:900px;margin:auto;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1{font-size:28px;letter-spacing:-.02em;margin:8px 0 4px;font-weight:700}h2{font-size:12.5px;color:var(--mu);margin:24px 0 10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.ic{display:inline-flex;vertical-align:middle}.ic svg{display:block}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px;transition:transform .15s,border-color .2s;position:relative;overflow:hidden}
+.tap{cursor:pointer}.tap:hover{border-color:#3a3a44}.tap:active{transform:scale(.985)}
+.card.p{opacity:.5}.bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.d{float:right;font-weight:700;font-size:14px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m{color:var(--mu);font-size:14px}.mt{margin-top:2px}
+.bdg{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:#1c1c30;color:#a5b4fc;margin-left:6px;font-weight:600}
+.tb{display:inline-flex;align-items:center;gap:6px;margin-right:8px}.tb:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hero{background:var(--g);border:0;padding:20px;color:#fff}.hero .big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em}.hero .m{color:rgba(255,255,255,.85)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats .card{margin:0}.stats .n{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:1fr;gap:0 18px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:#0a0a0c;border:1px solid var(--bd);border-radius:12px;padding:12px;min-height:46px;margin:0 0 10px;outline:0;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 16px;min-height:46px;background:var(--g);color:#fff;margin:4px 8px 0 0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,opacity .2s,filter .2s}
+button:hover{filter:brightness(1.12)}button:active{transform:scale(.96)}button:disabled{opacity:.55;pointer-events:none}
+button.s{background:#1a1a20;border:1px solid var(--bd);color:var(--fg)}button.r{background:transparent;border:1px solid var(--bd);color:var(--rd)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pills button{flex:none;margin:0;min-height:38px;padding:7px 14px;font-weight:500;font-size:14px;background:#14141a;border:1px solid var(--bd);color:var(--mu)}.pills button.on{background:#1f1f3a;border-color:var(--ac);color:#c7d2fe}
+.row{display:flex;gap:8px}.row>*{margin-bottom:10px}.row select{flex:0 0 42%}
+.pg{height:6px;background:#1c1c24;border-radius:9px;overflow:hidden;margin:6px 0}.pg i{display:block;height:100%;background:var(--g);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.st{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--bd);cursor:pointer;transition:opacity .2s}.st:first-of-type{border-top:0}
+.ck{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid #3a3a46;display:flex;align-items:center;justify-content:center;color:#fff;transition:all .2s;margin-top:1px}.ck .ic{opacity:0;transform:scale(.5);transition:all .2s}
+.st.dn .ck{background:var(--g);border-color:transparent}.st.dn .ck .ic{opacity:1;transform:none}.st.dn>span:last-child{opacity:.45;text-decoration:line-through}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(18,18,21,.72);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border-top:1px solid rgba(255,255,255,.08);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:4}
+#nav button{flex:1;max-width:130px;margin:0;background:none;color:var(--mu);flex-direction:column;gap:3px;padding:6px 0;font-weight:500;border-radius:12px;min-height:50px}
+#nav button small{font-size:10.5px}#nav button.on{color:#a5b4fc}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-end;z-index:6;animation:fi .2s}
+#sh{background:#0c0c0f;border:1px solid var(--bd);width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 22px);max-width:720px;margin:auto;animation:su .3s cubic-bezier(.2,.8,.2,1)}
+.err{color:var(--rd);font-size:14px;margin:6px 0}.ok{color:#4ade80;font-size:14px;margin:6px 0}
+.an>*{animation:up .4s cubic-bezier(.2,.8,.2,1) both}.an>*:nth-child(2){animation-delay:.04s}.an>*:nth-child(3){animation-delay:.08s}
+.sp{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+.seg{display:flex;background:#0a0a0c;border:1px solid var(--bd);border-radius:12px;padding:3px;margin-bottom:14px}.seg button{flex:1;margin:0;background:none;color:var(--mu)}.seg button.on{background:#1f1f27;color:#fff}
+.lg{display:flex;flex-direction:column;justify-content:center;min-height:80vh;max-width:420px;margin:auto}.logo{width:64px;height:64px;border-radius:18px;background:var(--g);display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 10px 40px rgba(99,102,241,.4);color:#fff}
+.msgs{display:flex;flex-direction:column;gap:10px;padding-bottom:150px}
+.b{max-width:90%;padding:10px 14px;border-radius:18px;word-wrap:break-word;animation:up .25s both}.b.u{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}.b.a{align-self:flex-start;background:var(--cd);border:1px solid var(--bd);border-bottom-left-radius:6px}
+.b p{margin:0 0 8px}.b p:last-child,.b ul:last-child,.b ol:last-child{margin-bottom:0}.b ul,.b ol{margin:0 0 8px;padding-left:22px}.b li{margin:2px 0}
+.mh{font-weight:700;font-size:17px;margin:10px 0 4px;letter-spacing:-.01em}.mh:first-child{margin-top:0}
+.bx{border-left:3px solid var(--ac);background:#15152a;border-radius:4px 12px 12px 4px;padding:8px 12px;margin:8px 0}
+.b code{background:#1c1c26;padding:1px 6px;border-radius:6px;font:13.5px ui-monospace,Menlo,monospace}.b pre.code{background:#0a0a0e;border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto;margin:8px 0;font:13px ui-monospace,Menlo,monospace;white-space:pre}
+#cb{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 62px);padding:8px 12px 10px;max-width:900px;margin:auto;background:linear-gradient(transparent,#000 35%);z-index:3}
+.qa{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.qa::-webkit-scrollbar{display:none}
+.qa button{flex:none;margin:0;min-height:40px;padding:8px 14px;font-size:14px;font-weight:500;background:#14141a;border:1px solid var(--bd);color:#c7d2fe}
+.ir{display:flex;gap:8px;align-items:flex-end}#cb textarea{margin:0;resize:none;max-height:120px;border-radius:22px;padding:11px 16px}#cb .ir button{margin:0;border-radius:50%;width:46px;height:46px;padding:0;flex:none}
+.off{display:none;position:fixed;top:0;left:0;right:0;background:#3a1a1a;color:#ffb4b4;text-align:center;font-size:13px;padding:calc(env(safe-area-inset-top) + 4px) 8px 6px;z-index:9}
+@media(min-width:860px){.grid{grid-template-columns:5fr 6fr}#ov{align-items:center;justify-content:center}#sh{border-radius:22px;max-height:86vh}body{padding-top:28px}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes fi{from{opacity:0}to{opacity:1}}@keyframes su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"></div><nav id="nav" hidden></nav>
 <script>
 const SB="https://eykvqjvmffrrbshnavac.supabase.co",KEY="sb_publishable_uMAY-wKoMDKz4j14AWuOuw_W_B6LoNt";
 const FACH=["Deutsch","Italienisch","Englisch","Mathe","Physik","Naturwissenschaften","Geschichte","Philosophie","Informatik","Kunst"];
 const ART=["Schularbeit","Test","Mündliche Prüfung","Präsentation","Hausaufgabe"];
-const HINT={"Schularbeit":"Wiederholungsintervalle, Übungsaufgaben unter Zeitdruck, Fehleranalyse, am Vortag nur leichte Wiederholung","Test":"Wiederholungsintervalle, Übungsaufgaben, Fehleranalyse","Mündliche Prüfung":"Themen laut in eigenen Worten erklären, Fragenkatalog, Probefragen","Präsentation":"Struktur und Folien, laut üben mit Stoppuhr, mögliche Fragen des Publikums","Hausaufgabe":"Aufgabe in Teile teilen, Zwischenfrist setzen"};
+const COL={"Schularbeit":"#f43f5e","Test":"#f59e0b","Mündliche Prüfung":"#a855f7","Präsentation":"#06b6d4","Hausaufgabe":"#22c55e"};
+const HINT={"Schularbeit":"Wiederholungsintervalle, Übungsaufgaben unter Zeitdruck, Fehleranalyse, am Vortag nur leichte Wiederholung","Test":"Wiederholungsintervalle, Übungsaufgaben, Fehleranalyse","Mündliche Prüfung":"Themen laut in eigenen Worten erklären, Fragenkatalog, Probefragen","Präsentation":"Struktur und Folien, laut üben mit Stoppuhr, mögliche Publikumsfragen","Hausaufgabe":"Aufgabe in Teile teilen, Zwischenfrist setzen"};
+const P={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5Z"/>',down:'<path d="M12 3v12M7 10.5l5 5 5-5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>',set:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',cap:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>',spark:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="M19 15v4M17 17h4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',out:'<path d="M9 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H9M15 8l4 4-4 4M19 12H9"/>'};
+const ic=(n,s)=>{const x=document.createElement("span");x.className="ic";x.innerHTML='<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';return x};
 const $=s=>document.querySelector(s);
 const el=(t,x,c,p)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.append(e);return e};
+const bt=(label,cls,p,icon)=>{const b=el("button","",cls||"",p);if(icon)b.append(ic(icon,18));if(label)b.append(label);return b};
+const sp=(t,p)=>{el("span","","sp",p);if(t)p.append(t)};
+async function run(b,label,fn){if(b.disabled)return;const kids=Array.from(b.childNodes);b.disabled=true;b.textContent="";sp(label,b);try{await fn()}finally{if(b.isConnected){b.disabled=false;b.textContent="";kids.forEach(k=>b.append(k))}}}
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const J=k=>{try{return JSON.parse(LS(k)||"null")}catch(e){return null}};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dl=d=>Math.round((new Date(d+"T00:00:00")-new Date(today()+"T00:00:00"))/864e5);
 const lab=n=>n<0?"vorbei":n===0?"heute":n===1?"morgen":"in "+n+" Tagen";
 const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"short"});
-let S=J("s"),ev=J("ev")||[],tab="home",open=null,form=false,msg="",pre=null,busy="";
+const off=()=>{if(navigator.onLine===false)throw new Error("Du bist offline. Verbinde dich mit dem Internet und versuche es nochmal.")};
+let S=J("s"),ev=J("ev")||[],chat=J("chat")||[],tab="home",open=null,form=false,msg="",ok="",pre=null,busy="",an=true,mode="in",lemail="",fT="all",fF="",q="";
+const sortEv=()=>ev.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+const saveEv=()=>LS("ev",JSON.stringify(ev));
+const kb=()=>scrollTo({top:document.body.scrollHeight});
 
-async function api(path,o={},auth=true){
- if(auth&&S&&S.expires_at*1000-Date.now()<60000){try{setS(await api("/auth/v1/token?grant_type=refresh_token",{m:"POST",b:{refresh_token:S.refresh_token}},false))}catch(e){out()}}
- const h={apikey:KEY,"Content-Type":"application/json",...(o.h||{})};
- if(auth&&S)h.Authorization="Bearer "+S.access_token;
- const r=await fetch(SB+path,{method:o.m||"GET",headers:h,body:o.b?JSON.stringify(o.b):undefined});
+/* ---------- Plan-Schritte ---------- */
+const isStep=l=>/^([-*•]\s+|\d{4}-\d\d-\d\d|\d{1,2}[./]\d{1,2}[./]?)/.test(l);
+const lines=t=>(t||"").split("\n").map(s=>s.trim()).filter(Boolean);
+const nSteps=t=>lines(t).filter(isStep).length;
+const nDone=e=>(e.done||[]).filter(i=>i<nSteps(e.plan)).length;
+function planView(txt,e,box,live){
+ box.textContent="";let n=0;const done=e.done||[],tot=nSteps(txt);
+ if(tot&&!live){const pg=el("div","","pg",box),f=el("i","","",pg);f.style.width=Math.round(nDone(e)/tot*100)+"%";el("div",nDone(e)+" von "+tot+" Schritten erledigt","m",box)}
+ lines(txt).forEach(l=>{
+  if(isStep(l)){const i=n++,r=el("div","","st"+(done.includes(i)?" dn":""),box),c=el("span","","ck",r);c.append(ic("check",15));el("span",l.replace(/^[-*•]\s+/,"").replace(/\*\*/g,""),"",r);if(!live)r.onclick=()=>toggle(e,i)}
+  else{const p=el("div",l.replace(/\*\*/g,""),"m",box);p.style.margin="8px 0"}})}
+async function toggle(e,i){
+ const old=(e.done||[]).slice(),nw=old.includes(i)?old.filter(x=>x!==i):old.concat(i);e.done=nw;saveEv();const bx=$("#pl");if(bx)planView(e.plan,e,bx,false);
+ try{off();await api("/rest/v1/events?id=eq."+e.id,{m:"PATCH",b:{done:nw}})}
+ catch(x){e.done=old;saveEv();if(bx&&bx.isConnected)planView(e.plan,e,bx,false);note(/done/.test(x.message)?"Der Fortschritt konnte nicht gespeichert werden. Führe das neue SQL aus Supabase noch einmal aus.":x.message)}}
+function note(t){const n=$("#me");if(n)n.textContent=t}
+
+/* ---------- Markdown ---------- */
+function inl(s,p){const re=/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)/g;let i=0,m;
+ while((m=re.exec(s))){if(m.index>i)p.append(s.slice(i,m.index));const t=m[0];
+  if(t[0]==="`")el("code",t.slice(1,-1),"",p);else if(t.indexOf("**")===0)el("b",t.slice(2,-2),"",p);else el("i",t.slice(1,-1),"",p);i=re.lastIndex}
+ if(i<s.length)p.append(s.slice(i))}
+function md(t,p){p.textContent="";let list=null,code=null,box=null,m;
+ for(const raw of String(t).split("\n")){const l=raw.trimEnd();
+  if(l.trim().indexOf("```")===0){code=code?null:el("pre","","code",p);list=box=null;continue}
+  if(code){code.textContent+=(code.textContent?"\n":"")+l;continue}
+  if((m=l.match(/^\s*#{1,4}\s+(.*)/))){list=box=null;inl(m[1],el("div","","mh",p));continue}
+  if((m=l.match(/^\s*[-*•]\s+(.*)/))){box=null;if(!list||list.tagName!=="UL")list=el("ul","","",p);inl(m[1],el("li","","",list));continue}
+  if((m=l.match(/^\s*(\d+)[.)]\s+(.*)/))){box=null;if(!list||list.tagName!=="OL"){list=el("ol","","",p);list.start=+m[1]}inl(m[2],el("li","","",list));continue}
+  if((m=l.match(/^>\s?(.*)/))){list=null;if(!box)box=el("div","","bx",p);inl(m[1],el("div","","",box));continue}
+  list=box=null;if(l.trim())inl(l,el("p","","",p))}}
+
+/* ---------- Supabase (Sitzung bleibt gespeichert, Token erneuert sich automatisch) ---------- */
+let refP=null;
+function setS(j){S={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||(S&&S.email)||""};LS("s",JSON.stringify(S))}
+function out(){S=null;ev=[];chat=[];["s","ev","chat"].forEach(k=>LS(k,null));tab="home";open=null;an=true;render()}
+function refresh(){
+ if(refP)return refP;
+ refP=(async()=>{try{const r=await fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:S.refresh_token})});
+  if(r.ok){setS(await r.json());return true}
+  if(r.status>=400&&r.status<500)out();return false}catch(e){return false}finally{refP=null}})();
+ return refP}
+async function api(path,o={},auth=true,retry=true){
+ off();
+ if(auth&&S&&S.expires_at*1000-Date.now()<90000)await refresh();
+ if(auth&&!S)throw new Error("Bitte melde dich an.");
+ const h={apikey:KEY,"Content-Type":"application/json",...(o.h||{})};if(auth)h.Authorization="Bearer "+S.access_token;
+ let r;try{r=await fetch(SB+path,{method:o.m||"GET",headers:h,body:o.b?JSON.stringify(o.b):undefined})}catch(e){throw new Error("Keine Verbindung zum Server.")}
+ if(r.status===401&&auth&&retry&&await refresh())return api(path,o,auth,false);
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
- if(!r.ok){if(r.status===401&&auth)out();throw new Error((j&&(j.msg||j.message||j.error_description||j.error))||("Fehler "+r.status))}
+ if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description||j.error))||("Serverfehler "+r.status));
  return j}
-function setS(j){S={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||(S&&S.email)};LS("s",JSON.stringify(S))}
-function out(){S=null;ev=[];LS("s",null);LS("ev",null);render()}
-async function load(){try{ev=await api("/rest/v1/events?select=*&order=date.asc");LS("ev",JSON.stringify(ev))}catch(e){msg="Offline oder Fehler: "+e.message}render()}
+async function load(silent){try{ev=await api("/rest/v1/events?select=*&order=date.asc");saveEv()}catch(e){if(!silent)msg=e.message}
+ if(!silent||((tab==="home"||tab==="list")&&!form&&!open&&!busy))render()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S)load(true)});
+setInterval(()=>{if(S&&S.expires_at*1000-Date.now()<300000)refresh()},120000);
+const bar=el("div","Du bist offline. KI und Speichern gehen erst wieder mit Internet.","off",document.body);
+const upd=()=>{bar.style.display=navigator.onLine===false?"block":"none"};addEventListener("online",upd);addEventListener("offline",upd);upd();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){open=null;msg="";render()}});
 
-async function gem(prompt,json){
- const k=LS("gk"),m=LS("gm")||"gemini-2.5-flash";
- if(!k)throw new Error("Trage zuerst deinen Gemini-Key unter Einstellungen ein.");
- const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:"application/json"}:{}})});
- const j=await r.json().catch(()=>({}));
- if(!r.ok)throw new Error(r.status===429?"Limit erreicht, versuche es später nochmal.":(j.error&&j.error.message)||("Fehler "+r.status));
- const p=(((j.candidates||[])[0]||{}).content||{}).parts||[];
- const t=p.map(x=>x.text||"").join("");if(!t)throw new Error("Leere Antwort von Gemini.");return t}
+/* ---------- Groq (Streaming) ---------- */
+async function groq(msgs,o={}){
+ off();const k=LS("qk"),m=LS("qm")||"llama-3.3-70b-versatile";
+ if(!k)throw new Error("Trage zuerst deinen Groq-Key unter Mehr ein.");
+ const body={model:m,messages:msgs,temperature:o.json?0.1:0.6};if(o.json)body.response_format={type:"json_object"};if(o.stream)body.stream=true;
+ let r;try{r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+k},body:JSON.stringify(body)})}catch(e){throw new Error("Keine Verbindung zu Groq.")}
+ if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw new Error(r.status===401?"Der Groq-Key ist ungültig. Prüfe ihn unter Mehr.":r.status===429?"Groq-Limit erreicht. Warte kurz und versuche es nochmal.":(j.error&&j.error.message)||("Groq-Fehler "+r.status))}
+ if(!o.stream){const j=await r.json();return(((j.choices||[])[0]||{}).message||{}).content||""}
+ const rd=r.body.getReader(),dec=new TextDecoder();let buf="",full="";
+ for(;;){const x=await rd.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});const ls=buf.split("\n");buf=ls.pop();
+  for(const l of ls){if(l.indexOf("data:")!==0)continue;const d=l.slice(5).trim();if(d==="[DONE]")continue;try{const t=JSON.parse(d).choices[0].delta.content;if(t){full+=t;o.on&&o.on(full)}}catch(e){}}}
+ return full}
+const ctx=()=>{const up=ev.filter(e=>dl(e.date)>=0).slice(0,25).map(e=>"- "+e.date+" ["+lab(dl(e.date))+"] "+e.type+", "+(e.subject||"?")+": "+e.title+(e.notes?" ("+e.notes+")":"")).join("\n")||"keine";
+ return "Du bist der persönliche KI-Lerncoach eines Schülers der Maturaklasse (Realgymnasium, Südtirol), der sich nächstes Jahr zusätzlich aufs MedAT vorbereitet. Antworte auf Deutsch, klar, motivierend und eher kurz. Erkläre Schritt für Schritt, gib Beispiele und frage nach, wenn etwas unklar ist. Nutze die Termine des Schülers, um konkret zu helfen. Formatiere mit Markdown: ## Überschriften, **fett** für Schlüsselbegriffe, Aufzählungen mit - und nummerierte Listen, und mit > eingeleitete Zeilen für Merkboxen. Keine Tabellen. Heute ist "+today()+".\nFächer: "+FACH.join(", ")+"\nPrüfungsarten: "+ART.join(", ")+"\nAnstehende Termine:\n"+up};
 
+/* ---------- Ansichten ---------- */
 function login(a){
- el("h1","📚 Lernplaner","",a);el("div","Melde dich an, damit deine Termine auf allen Geräten gleich sind.","m",a);
- const c=el("div","","card",a);c.style.marginTop="14px";
- const e=el("input",null,"",c);e.type="email";e.placeholder="E-Mail";e.autocomplete="email";
- const p=el("input",null,"",c);p.type="password";p.placeholder="Passwort (mind. 6 Zeichen)";p.autocomplete="current-password";
- const go=async mode=>{msg="";try{const j=await api(mode==="in"?"/auth/v1/token?grant_type=password":"/auth/v1/signup",{m:"POST",b:{email:e.value.trim(),password:p.value}},false);
-  if(j.access_token){setS(j);await load()}else{msg="Bestätige die E-Mail, die du bekommen hast, und melde dich dann an."}}catch(x){msg=x.message}render()};
- const b1=el("button","Anmelden","",c),b2=el("button","Registrieren","s",c);b1.onclick=()=>go("in");b2.onclick=()=>go("up");
- if(msg)el("div",msg,"err",c)}
+ const w=el("div","","lg an",a),lg=el("div","","logo",w);lg.append(ic("cap",32));el("h1","Lernplaner","",w);el("div","Deine Termine, Lernpläne und dein KI-Coach, auf jedem Gerät gleich.","m",w);
+ const f=el("form","","card",w);f.style.marginTop="22px";f.noValidate=true;
+ const sg=el("div","","seg",f),t1=el("button","Anmelden",mode==="in"?"on":"",sg),t2=el("button","Registrieren",mode==="up"?"on":"",sg);t1.type=t2.type="button";
+ t1.onclick=()=>{mode="in";msg=ok="";render()};t2.onclick=()=>{mode="up";msg=ok="";render()};
+ const e=el("input",null,"",f);e.type="email";e.placeholder="E-Mail";e.autocomplete="email";e.value=lemail;
+ const p=el("input",null,"",f);p.type="password";p.placeholder="Passwort (mind. 6 Zeichen)";p.autocomplete=mode==="in"?"current-password":"new-password";
+ const m=el("div",msg||ok,msg?"err":"ok",f);
+ const b=bt(mode==="in"?"Anmelden":"Konto erstellen","",f);b.type="submit";b.style.width="100%";b.style.marginRight="0";
+ f.onsubmit=async x=>{x.preventDefault();lemail=e.value.trim();ok=msg="";
+  const bad=t=>{m.className="err";m.textContent=t};
+  if(!/^\S+@\S+\.\S+$/.test(lemail))return bad("Bitte gib eine gültige E-Mail-Adresse ein.");
+  if(p.value.length<6)return bad("Das Passwort braucht mindestens 6 Zeichen.");
+  b.disabled=true;b.textContent="";sp("Einen Moment …",b);
+  try{const j=await api(mode==="in"?"/auth/v1/token?grant_type=password":"/auth/v1/signup",{m:"POST",b:{email:lemail,password:p.value}},false);
+   if(j&&j.access_token){setS(j);an=true;render();load();return}
+   ok="Konto erstellt. Bestätige die E-Mail, die du bekommen hast, und melde dich dann an.";mode="in"}
+  catch(x){const s=x.message;msg=/invalid login/i.test(s)?"E-Mail oder Passwort stimmt nicht.":/already|registered/i.test(s)?"Diese E-Mail hat schon ein Konto. Melde dich an.":/rate|seconds/i.test(s)?"Zu viele Versuche. Warte kurz.":/not confirmed/i.test(s)?"Bitte bestätige zuerst deine E-Mail.":s}
+  render()}}
 
-function card(e,p){const c=el("div","","card tap"+(dl(e.date)<0?" p":""),p);el("span",lab(dl(e.date)),"d",c);el("b",e.title,"",c);
- el("div",[e.subject,e.type,fmt(e.date)].filter(Boolean).join(" · "),"m",c);c.onclick=()=>{open=e.id;render()}}
+function card(e,p){const c=el("div","","card tap"+(dl(e.date)<0?" p":""),p),bb=el("div","","bar",c);bb.style.background=COL[e.type]||"#6366f1";
+ el("span",lab(dl(e.date)),"d",c);el("b",e.title,"",c);
+ const mt=el("div","","m mt",c),tb=el("span",e.type,"tb",mt);tb.style.setProperty("--c",COL[e.type]||"#6366f1");
+ mt.append([e.subject,fmt(e.date)].filter(Boolean).join(" · "));
+ const n=nSteps(e.plan);if(n)el("span",nDone(e)+"/"+n,"bdg",mt);
+ c.onclick=()=>{open=e.id;msg="";render()}}
 
 function vHome(a){
- el("h1","Hallo 👋","",a);el("div",new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}),"m",a);
- const up=ev.filter(e=>dl(e.date)>=0);const wk=up.filter(e=>dl(e.date)<=7).length;
- el("h2","Als Nächstes ("+wk+" in den nächsten 7 Tagen)","",a);
- if(!up.length)el("div","Noch nichts eingetragen. Gehe zu Termine oder Import.","m",a);
- up.slice(0,6).forEach(e=>card(e,a));
+ el("h1","Hallo","",a);el("div",new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}),"m",a);
+ const up=ev.filter(e=>dl(e.date)>=0),nx=up.find(e=>e.type!=="Hausaufgabe"),wk=up.filter(e=>dl(e.date)<=7).length;
+ const pl=up.filter(e=>nSteps(e.plan)),tot=pl.reduce((s,e)=>s+nSteps(e.plan),0),dn=pl.reduce((s,e)=>s+nDone(e),0);
+ const g=el("div","","grid",a);g.style.marginTop="16px";const L=el("div","","",g),R=el("div","","",g);
+ if(nx){const h=el("div","","card hero tap",L);el("div","Nächste Prüfung","m",h);el("div",String(Math.max(dl(nx.date),0)),"big",h);el("div",(dl(nx.date)<=0?"heute: ":"Tage bis ")+nx.title,"m",h);h.onclick=()=>{open=nx.id;render()}}
+ const st=el("div","","stats",L);
+ const s1=el("div","","card",st);el("div","Termine in 7 Tagen","m",s1);el("div",String(wk),"n",s1);
+ const s2=el("div","","card",st);el("div","Lernfortschritt","m",s2);el("div",tot?Math.round(dn/tot*100)+" %":"–","n",s2);
+ const h2=el("h2","Als Nächstes","",R);h2.style.marginTop="0";
+ if(!up.length)el("div","Noch nichts eingetragen. Nutze Termine oder den Import.","m",R);
+ up.slice(0,6).forEach(e=>card(e,R));
  if(msg)el("div",msg,"err",a)}
 
 function vList(a){
  el("h1","Termine","",a);
- const t=el("button",form?"Abbrechen":"+ Neuer Termin",form?"s":"",a);t.onclick=()=>{form=!form;render()};
- if(form){const c=el("div","","card",a);c.style.marginTop="10px";
+ const t=bt(form?"Abbrechen":"Neuer Termin",form?"s":"",a,form?"x":"plus");t.style.marginTop="10px";t.onclick=()=>{form=!form;msg="";render()};
+ if(form){const c=el("div","","card",a);c.style.marginTop="12px";
   const ti=el("input",null,"",c);ti.placeholder="Titel (z. B. Schularbeit Funktionen)";
-  const fs=el("select",null,"",c),ty=el("select",null,"",c);FACH.forEach(f=>el("option",f,"",fs));ART.forEach(f=>el("option",f,"",ty));
+  const rw=el("div","","row",c),fs=el("select",null,"",rw),ty=el("select",null,"",rw);FACH.forEach(f=>el("option",f,"",fs));ART.forEach(f=>el("option",f,"",ty));ty.style.flex="1";
   const d=el("input",null,"",c);d.type="date";d.value=today();
   const n=el("textarea",null,"",c);n.rows=2;n.placeholder="Thema / Notizen";
-  const sv=el("button","Speichern","",c);
-  sv.onclick=async()=>{if(!ti.value||!d.value)return;sv.disabled=true;try{const r=await api("/rest/v1/events",{m:"POST",h:{Prefer:"return=representation"},b:{title:ti.value,subject:fs.value,type:ty.value,date:d.value,notes:n.value}});ev.push(r[0]);ev.sort((x,y)=>x.date<y.date?-1:1);LS("ev",JSON.stringify(ev));form=false}catch(e){msg=e.message}render()}}
- const up=ev.filter(e=>dl(e.date)>=0),pa=ev.filter(e=>dl(e.date)<0).reverse();
- el("h2","Anstehend","",a);if(!up.length)el("div","Keine Termine.","m",a);up.forEach(e=>card(e,a));
- if(pa.length){el("h2","Vorbei","",a);pa.slice(0,15).forEach(e=>card(e,a))}
+  const sv=bt("Speichern","",c,"check");
+  sv.onclick=()=>run(sv,"Speichert …",async()=>{if(!ti.value.trim()||!d.value){msg="Titel und Datum fehlen.";render();return}
+   try{const r=await api("/rest/v1/events",{m:"POST",h:{Prefer:"return=representation"},b:{title:ti.value.trim(),subject:fs.value,type:ty.value,date:d.value,notes:n.value}});ev.push(r[0]);sortEv();saveEv();form=false;msg=""}catch(e){msg=e.message}render()})}
+ const pills=el("div","","pills",a);
+ [["all","Alle"],["Schularbeit","Schularbeiten"],["Test","Tests"],["oral","Mündlich/Präsentation"],["Hausaufgabe","Hausaufgaben"]].forEach(x=>{const b=el("button",x[1],fT===x[0]?"on":"",pills);b.onclick=()=>{fT=x[0];render()}});
+ const rw=el("div","","row",a),si=el("input",null,"",rw);si.placeholder="Suchen …";si.value=q;si.type="search";
+ const fs=el("select",null,"",rw);el("option","Alle Fächer","",fs).value="";FACH.forEach(f=>el("option",f,"",fs));fs.value=fF;
+ const bx=el("div","","",a);
+ const okF=e=>(fT==="all"||(fT==="oral"?e.type==="Mündliche Prüfung"||e.type==="Präsentation":e.type===fT))&&(!fF||e.subject===fF)&&(!q||(e.title+" "+(e.subject||"")+" "+(e.notes||"")).toLowerCase().indexOf(q.toLowerCase())>-1);
+ const draw=()=>{bx.textContent="";const up=ev.filter(e=>dl(e.date)>=0&&okF(e)),pa=ev.filter(e=>dl(e.date)<0&&okF(e)).reverse();
+  el("h2","Anstehend","",bx);if(!up.length)el("div","Keine passenden Termine.","m",bx);up.forEach(e=>card(e,bx));
+  if(pa.length){el("h2","Vorbei","",bx);pa.slice(0,15).forEach(e=>card(e,bx))}};
+ si.oninput=()=>{q=si.value;draw()};fs.onchange=()=>{fF=fs.value;draw()};draw();
  if(msg)el("div",msg,"err",a)}
 
 function vImp(a){
- el("h1","Register-Import","",a);el("div","Kopiere Text aus dem digitalen Register hierher. Gemini erkennt Datum, Fach, Art und Thema.","m",a);
- const c=el("div","","card",a);c.style.marginTop="10px";
+ el("h1","Register-Import","",a);el("div","Kopiere Text aus dem digitalen Register hierher. Die KI erkennt Datum, Fach, Art und Thema.","m",a);
+ const c=el("div","","card",a);c.style.marginTop="12px";
  const t=el("textarea",null,"",c);t.rows=7;t.placeholder="Text einfügen …";if(pre&&pre.raw)t.value=pre.raw;
- const g=el("button",busy==="imp"?"Gemini liest …":"Termine erkennen","",c);g.disabled=busy==="imp";
- g.onclick=async()=>{if(!t.value.trim())return;busy="imp";msg="";render();
-  try{const r=await gem("Extrahiere alle Termine für Schularbeiten, Tests, mündliche Prüfungen, Präsentationen und Hausaufgaben aus dem folgenden Text eines Schulregisters. Heute ist "+today()+". Fehlt das Jahr, nimm das nächste passende Datum ab heute. Antworte nur mit einem JSON-Array von Objekten mit den Feldern title (kurz), subject (genau eines von: "+FACH.join(", ")+", sonst leer), date (YYYY-MM-DD), type (genau eines von: "+ART.join(", ")+"), notes (Thema, sonst leer).\n\nText:\n"+t.value,true);
-   const arr=JSON.parse(r.replace(/```json|```/g,"").trim());
-   pre={raw:t.value,list:(Array.isArray(arr)?arr:[]).filter(x=>x&&x.title&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>({title:String(x.title),subject:String(x.subject||""),date:x.date,type:ART.includes(x.type)?x.type:"Test",notes:String(x.notes||"")}))};
-   if(!pre.list.length)msg="Keine Termine erkannt."}catch(e){msg=e.message}busy="";render()};
+ const g=bt("Termine erkennen","",c,"spark");
+ g.onclick=()=>run(g,"Die KI liest …",async()=>{if(!t.value.trim()){msg="Füge zuerst Text aus dem Register ein.";render();return}msg="";
+  try{const r=await groq([{role:"user",content:"Extrahiere alle Termine für Schularbeiten, Tests, mündliche Prüfungen, Präsentationen und Hausaufgaben aus dem folgenden Text eines Schulregisters. Heute ist "+today()+". Fehlt das Jahr, nimm das nächste passende Datum ab heute. Antworte ausschließlich mit JSON im Format {\"termine\":[{\"title\":\"kurz\",\"subject\":\"genau eines von: "+FACH.join(", ")+" (sonst leer)\",\"date\":\"YYYY-MM-DD\",\"type\":\"genau eines von: "+ART.join(", ")+"\",\"notes\":\"Thema oder leer\"}]}\n\nText:\n"+t.value}],{json:true});
+   const o=JSON.parse(r.replace(/```json|```/g,"").trim()),arr=Array.isArray(o)?o:o.termine||[];
+   pre={raw:t.value,list:arr.filter(x=>x&&x.title&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>({title:String(x.title),subject:FACH.includes(x.subject)?x.subject:"",date:x.date,type:ART.includes(x.type)?x.type:"Test",notes:String(x.notes||"")}))};
+   if(!pre.list.length)msg="Keine Termine erkannt."}catch(e){msg=e instanceof SyntaxError?"Die Antwort der KI war nicht lesbar. Versuche es nochmal.":e.message}render()});
  if(pre&&pre.list&&pre.list.length){el("h2","Erkannt, bitte prüfen","",a);
-  pre.list.forEach(x=>{const k=el("div","","card",a);el("span",fmt(x.date),"d",k);el("b",x.title,"",k);el("div",[x.subject,x.type,x.notes].filter(Boolean).join(" · "),"m",k)});
-  const ok=el("button","Alle übernehmen","",a),no=el("button","Verwerfen","s",a);
+  pre.list.forEach(x=>{const k=el("div","","card",a),b=el("div","","bar",k);b.style.background=COL[x.type];el("span",fmt(x.date),"d",k);el("b",x.title,"",k);el("div",[x.subject,x.type,x.notes].filter(Boolean).join(" · "),"m",k)});
+  const o2=bt("Alle übernehmen","",a,"check"),no=bt("Verwerfen","s",a);
   no.onclick=()=>{pre=null;render()};
-  ok.onclick=async()=>{ok.disabled=true;try{const r=await api("/rest/v1/events",{m:"POST",h:{Prefer:"return=representation"},b:pre.list});ev=ev.concat(r).sort((x,y)=>x.date<y.date?-1:1);LS("ev",JSON.stringify(ev));pre=null;tab="list";msg=""}catch(e){msg=e.message}render()}}
+  o2.onclick=()=>run(o2,"Speichert …",async()=>{try{const r=await api("/rest/v1/events",{m:"POST",h:{Prefer:"return=representation"},b:pre.list});ev=ev.concat(r);sortEv();saveEv();pre=null;tab="list";msg="";an=true}catch(e){msg=e.message}render()})}
  if(msg)el("div",msg,"err",a)}
+
+function bubble(m,p){const b=el("div","","b "+(m.role==="user"?"u":"a"),p);if(m.role==="user")b.textContent=m.content;else md(m.content,b);return b}
+function vChat(a){
+ el("h1","KI-Coach","",a);el("div","Kennt deine Termine, Fächer und Prüfungsarten.","m",a);
+ const w=el("div","","msgs",a);w.style.marginTop="14px";
+ if(!chat.length){const c=el("div","Frag mich etwas zu deinen Fächern, lass dir Themen erklären oder plane deine Lernwoche. Die Schnellaktionen unten helfen dir beim Start.","m",w)}
+ chat.forEach(m=>bubble(m,w));
+ if(msg)el("div",msg,"err",w);
+ if(chat.length&&busy!=="chat"){const cl=bt("Chat leeren","s",w,"trash");cl.style.alignSelf="flex-start";cl.onclick=()=>{chat=[];LS("chat",null);render()}}
+ const cb=el("div","","",a);cb.id="cb";const qa=el("div","","qa",cb),ir=el("div","","ir",cb);
+ const ta=el("textarea",null,"",ir);ta.rows=1;ta.placeholder="Frag deinen Coach …";
+ const go=bt("","",ir,"up");go.disabled=busy==="chat";go.setAttribute("aria-label","Senden");
+ [["Wochenplan erstellen","calendar","Erstelle mir einen konkreten Wochenplan für die nächsten 7 Tage anhand meiner Termine, mit Zeitaufwand pro Tag."],["Prüfungsfragen abfragen","check","Frag mich zu meiner nächsten Prüfung ab. Stelle mir eine Frage nach der anderen, warte auf meine Antwort und korrigiere sie."],["Thema einfach erklären","spark",""]].forEach(x=>{const b=bt(x[0],"",qa,x[1]);
+  b.onclick=()=>{if(x[2])send(x[2]);else{ta.value="Erkläre mir einfach: ";ta.focus()}}});
+ ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,120)+"px"};
+ const doSend=()=>{const v=ta.value.trim();if(v&&busy!=="chat"){ta.value="";send(v)}};go.onclick=doSend;
+ ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();doSend()}};
+ setTimeout(kb,30)}
+async function send(text){
+ if(busy==="chat")return;tab="chat";open=null;msg="";chat.push({role:"user",content:text});chat.push({role:"assistant",content:""});busy="chat";render();
+ const ai=chat[chat.length-1],bs=document.querySelectorAll(".b.a"),lv=bs[bs.length-1];if(lv){lv.textContent="";sp("Denkt nach …",lv)}
+ let pend=0;
+ try{const hist=chat.slice(0,-1).slice(-14).map(m=>({role:m.role,content:m.content}));
+  await groq([{role:"system",content:ctx()}].concat(hist),{stream:true,on:t=>{ai.content=t;if(!pend){pend=1;requestAnimationFrame(()=>{pend=0;if(lv&&lv.isConnected){const nb=window.innerHeight+scrollY>document.body.scrollHeight-220;md(ai.content,lv);if(nb)kb()}})}}});
+  if(!ai.content)throw new Error("Die KI hat nicht geantwortet. Versuche es nochmal.")}
+ catch(e){msg=e.message;if(!ai.content)chat.pop()}
+ busy="";LS("chat",JSON.stringify(chat.slice(-40)));if(tab==="chat")render()}
 
 function vSet(a){
  el("h1","Einstellungen","",a);
- const c=el("div","","card",a);el("b","Gemini (kostenlose KI)","",c);
- el("div","Der Key wird nur auf diesem Gerät gespeichert. Trage ihn auf jedem Gerät einmal ein.","m",c);
- const k=el("input",null,"",c);k.type="password";k.placeholder="Gemini API-Key";k.value=LS("gk")||"";k.style.marginTop="8px";
- const m=el("input",null,"",c);m.placeholder="Modellname";m.value=LS("gm")||"gemini-2.5-flash";
- const sv=el("button","Speichern","",c);sv.onclick=()=>{LS("gk",k.value.trim());LS("gm",m.value.trim()||"gemini-2.5-flash");sv.textContent="Gespeichert ✓"};
- const d=el("div","","card",a);el("b","Konto","",d);el("div",S.email||"","m",d);
- const lo=el("button","Abmelden","r",d);lo.onclick=out}
-
-function sheet(id){
- const e=ev.find(x=>x.id===id);if(!e){open=null;return}
- const o=el("div","","",document.body);o.id="ov";o.onclick=x=>{if(x.target===o){open=null;render()}};
- const s=el("div","","",o);s.id="sh";
- el("h1",e.title,"",s);el("div",[e.subject,e.type,fmt(e.date)+" ("+lab(dl(e.date))+")"].filter(Boolean).join(" · "),"m",s);
- if(e.notes)el("p",e.notes,"",s);
- el("h2","Lernplan","",s);
- if(e.plan)el("pre",e.plan,"",s);
- const g=el("button",busy==="plan"?"Gemini plant …":e.plan?"Neu erstellen":"Lernplan erstellen","",s);g.disabled=busy==="plan";
- g.onclick=async()=>{busy="plan";msg="";render();
-  const others=ev.filter(x=>x.id!==e.id&&dl(x.date)>=0&&dl(x.date)<=dl(e.date)+3).map(x=>x.date+" "+x.title+" ("+x.type+")").join("; ")||"keine";
-  try{const p=await gem("Du bist Lerncoach für einen Schüler der Maturaklasse (Realgymnasium, Südtirol). Erstelle auf Deutsch einen konkreten Lernplan bis zum Termin.\nHeute: "+today()+"\nTermin: "+e.title+" ("+e.type+", "+e.subject+") am "+e.date+", noch "+Math.max(dl(e.date),0)+" Tage\nThema/Notizen: "+(e.notes||"keine")+"\nAndere Termine in dieser Zeit: "+others+"\nRegeln: höchstens 45 Minuten pro Tag, Rücksicht auf andere Termine, Schwerpunkt: "+HINT[e.type]+". Eine Zeile pro Tag im Format Datum: Aufgabe (Minuten). Kein Markdown, keine Einleitung, am Ende ein kurzer Tipp.");
-   await api("/rest/v1/events?id=eq."+e.id,{m:"PATCH",b:{plan:p}});e.plan=p;LS("ev",JSON.stringify(ev))}catch(x){msg=x.message}busy="";render()};
- el("h2","Smart-Prompt für Gemini oder ChatGPT","",s);
- const pr=smart(e),ta=el("textarea",pr,"",s);ta.rows=6;ta.readOnly=true;
- const cp=async(url)=>{try{await navigator.clipboard.writeText(pr)}catch(x){ta.select()}window.open(url,"_blank")};
- const b1=el("button","Kopieren & Gemini öffnen","",s),b2=el("button","Kopieren & ChatGPT öffnen","s",s);
- b1.onclick=()=>cp("https://gemini.google.com/app");b2.onclick=()=>cp("https://chatgpt.com/?q="+encodeURIComponent(pr.slice(0,3000)));
- el("div","","",s);
- const dd=el("button","Löschen","r",s),cl=el("button","Schließen","s",s);
- cl.onclick=()=>{open=null;render()};
- dd.onclick=async()=>{if(!dd.dataset.s){dd.dataset.s=1;dd.textContent="Wirklich löschen?";return}try{await api("/rest/v1/events?id=eq."+e.id,{m:"DELETE"});ev=ev.filter(x=>x.id!==e.id);LS("ev",JSON.stringify(ev));open=null}catch(x){msg=x.message}render()};
- if(msg)el("div",msg,"err",s)}
+ const c=el("div","","card",a);c.style.marginTop="12px";el("b","Groq (kostenlose KI)","",c);
+ const h=el("div","Den kostenlosen Key (gsk_…) holst du auf console.groq.com/keys. Er wird nur auf diesem Gerät gespeichert, trage ihn auf jedem Gerät einmal ein.","m",c);h.style.margin="4px 0 10px";
+ const k=el("input",null,"",c);k.type="password";k.placeholder="gsk_…";k.value=LS("qk")||"";k.autocomplete="off";
+ const m=el("input",null,"",c);m.placeholder="Modell";m.value=LS("qm")||"llama-3.3-70b-versatile";
+ const st=el("div","","m",c);
+ const sv=bt("Speichern","",c,"check"),ts=bt("Testen","s",c);
+ const save=()=>{LS("qk",k.value.trim());LS("qm",m.value.trim()||"llama-3.3-70b-versatile")};
+ sv.onclick=()=>{save();st.className="ok";st.textContent="Gespeichert."};
+ ts.onclick=()=>run(ts,"Teste …",async()=>{save();try{await groq([{role:"user",content:"Antworte nur mit: OK"}]);st.className="ok";st.textContent="Verbindung funktioniert."}catch(e){st.className="err";st.textContent=e.message}});
+ const d=el("div","","card",a);el("b","Konto","",d);const em=el("div",S.email||"","m",d);em.style.margin="2px 0 8px";
+ const lo=bt("Abmelden","r",d,"out");lo.onclick=out;
+ const t=el("div","Tastatur: Enter sendet im KI-Coach (Umschalt+Enter für Zeilenumbruch), Esc schließt Fenster.","m",a);t.style.marginTop="14px"}
 
 function smart(e){
  const b="Fach: "+e.subject+"\nThema: "+(e.notes||"(frag mich zuerst nach dem genauen Thema)")+"\nTermin: "+e.date+"\nNiveau: Maturaklasse, Realgymnasium in Südtirol. Antworte auf Deutsch (im Sprachfach in der jeweiligen Sprache).\n\n";
- if(e.type==="Präsentation")return "Du bist mein strenger, aber hilfreicher Lerncoach für eine Präsentation.\n"+b+"Ablauf:\n1. Frage mich nach Dauer, Publikum und Material.\n2. Erkläre mir das Thema ausführlich und gliedere es in einen Vortrag mit Einstieg, Hauptteil und Schluss.\n3. Dann halte ich den Vortrag in meinen Worten. Hör genau zu und unterbrich nur, wenn etwas inhaltlich falsch ist.\n4. Danach korrigiere Inhalt, Aufbau, Sprache und Verständlichkeit konkret.\n5. Stelle mir drei Fragen wie ein Publikum und bewerte meine Antworten.\n6. Am Ende: Note von 1 bis 10 und die drei wichtigsten Verbesserungen. Dann üben wir eine zweite Runde.";
- if(e.type==="Mündliche Prüfung")return "Du bist Prüfer und Lerncoach für eine mündliche Prüfung.\n"+b+"Ablauf:\n1. Erkläre mir kurz die wichtigsten Punkte des Themas.\n2. Stelle mir einzeln Prüfungsfragen, steigend im Schwierigkeitsgrad, und warte auf meine Antwort.\n3. Korrigiere jede Antwort: was stimmt, was fehlt, wie ich es besser formuliere.\n4. Führe eine Liste meiner Schwächen und wiederhole diese Punkte am Ende.\n5. Schließe mit einer Gesamtbewertung.";
- if(e.type==="Hausaufgabe")return "Du bist mein Tutor für diese Hausaufgabe.\n"+b+"Hilf mir Schritt für Schritt, ohne sofort die Lösung zu verraten: erst Hinweise, dann bei Bedarf der Lösungsweg. Prüfe am Ende mein Ergebnis und erkläre typische Fehler.";
- return "Erstelle mir ein visuelles Lernpaket für eine "+e.type+".\n"+b+"Liefere:\n1. Eine klare, gegliederte Zusammenfassung der Kernpunkte.\n2. Grafiken, Diagramme, Tabellen und Merkschemata, die das Thema gut erklären (als Mermaid-Diagramme, Tabellen oder klar beschriebene Skizzen).\n3. Eine Formel- oder Begriffsübersicht.\n4. Zehn typische Prüfungsaufgaben mit ausführlichen Lösungen, steigend in der Schwierigkeit.\n5. Eine Liste häufiger Fehler.\nFormatiere alles so, dass ich es als PDF speichern kann.";
-}
+ if(e.type==="Präsentation")return "Du bist mein strenger, aber hilfreicher Lerncoach für eine Präsentation.\n"+b+"Ablauf:\n1. Frage mich nach Dauer, Publikum und Material.\n2. Erkläre mir das Thema ausführlich und gliedere es in Einstieg, Hauptteil und Schluss.\n3. Dann halte ich den Vortrag in meinen Worten. Höre genau zu und unterbrich nur bei inhaltlichen Fehlern.\n4. Korrigiere danach Inhalt, Aufbau, Sprache und Verständlichkeit konkret.\n5. Stelle mir drei Fragen wie ein Publikum und bewerte meine Antworten.\n6. Gib mir am Ende eine Note von 1 bis 10 und die drei wichtigsten Verbesserungen, dann üben wir eine zweite Runde.";
+ if(e.type==="Mündliche Prüfung")return "Du bist Prüfer und Lerncoach für eine mündliche Prüfung.\n"+b+"Ablauf:\n1. Erkläre mir kurz die wichtigsten Punkte des Themas.\n2. Stelle mir einzeln Prüfungsfragen mit steigender Schwierigkeit und warte auf meine Antwort.\n3. Korrigiere jede Antwort: was stimmt, was fehlt, wie ich es besser formuliere.\n4. Führe eine Liste meiner Schwächen und wiederhole diese am Ende.\n5. Schließe mit einer Gesamtbewertung.";
+ if(e.type==="Hausaufgabe")return "Du bist mein Tutor für diese Hausaufgabe.\n"+b+"Hilf mir Schritt für Schritt, ohne sofort die Lösung zu verraten: erst Hinweise, bei Bedarf dann der Lösungsweg. Prüfe am Ende mein Ergebnis und erkläre typische Fehler.";
+ return "Erstelle mir ein visuelles Lernpaket für eine "+e.type+".\n"+b+"Liefere:\n1. Eine klare, gegliederte Zusammenfassung der Kernpunkte.\n2. Grafiken, Diagramme, Tabellen und Merkschemata, die das Thema gut erklären (als Mermaid-Diagramme, Tabellen oder klar beschriebene Skizzen).\n3. Eine Formel- oder Begriffsübersicht.\n4. Zehn typische Prüfungsaufgaben mit ausführlichen Lösungen, steigend in der Schwierigkeit.\n5. Eine Liste häufiger Fehler.\nFormatiere alles so, dass ich es als PDF speichern kann."}
+
+function sheet(id){
+ const e=ev.find(x=>x.id===id);if(!e){open=null;return}
+ const o=el("div","","",document.body);o.id="ov";o.onclick=x=>{if(x.target===o){open=null;msg="";render()}};
+ const s=el("div","","",o);s.id="sh";
+ const hd=el("h1",e.title,"",s);hd.style.marginTop="0";
+ const mt=el("div","","m",s),tb=el("span",e.type,"tb",mt);tb.style.setProperty("--c",COL[e.type]||"#6366f1");mt.append([e.subject,fmt(e.date)+" ("+lab(dl(e.date))+")"].filter(Boolean).join(" · "));
+ if(e.notes){const n=el("p",e.notes,"",s);n.style.color="#dcdce4"}
+ el("h2","Lernplan","",s);
+ const pl=el("div","","",s);pl.id="pl";if(busy!=="plan"&&e.plan)planView(e.plan,e,pl,false);
+ const g=bt(e.plan?"Neu erstellen":"Lernplan erstellen","",s,"spark");g.style.marginTop="10px";
+ if(busy==="plan"){g.disabled=true;g.textContent="";sp("Plan wird erstellt …",g)}
+ g.onclick=async()=>{busy="plan";msg="";render();const box=$("#pl");
+  const others=ev.filter(x=>x.id!==e.id&&dl(x.date)>=0&&dl(x.date)<=dl(e.date)+3).map(x=>x.date+" "+x.title+" ("+x.type+")").join("; ")||"keine";
+  try{const p=await groq([{role:"user",content:"Du bist Lerncoach für einen Schüler der Maturaklasse (Realgymnasium, Südtirol). Erstelle auf Deutsch einen konkreten Lernplan bis zum Termin.\nHeute: "+today()+"\nTermin: "+e.title+" ("+e.type+", "+e.subject+") am "+e.date+", noch "+Math.max(dl(e.date),0)+" Tage\nThema/Notizen: "+(e.notes||"keine")+"\nAndere Termine in dieser Zeit: "+others+"\nRegeln: höchstens 45 Minuten pro Tag, Rücksicht auf andere Termine, Schwerpunkt: "+HINT[e.type]+". Jede Zeile ist ein Lernschritt und beginnt mit '- ', danach Datum (TT.MM.): Aufgabe (Minuten). Keine Einleitung und kein weiteres Markdown. Die letzte Zeile beginnt mit 'Tipp:' und enthält einen kurzen Tipp."}],{stream:true,on:t=>{if(box&&box.isConnected)planView(t,e,box,true)}});
+   if(!p.trim())throw new Error("Die KI hat keinen Plan geliefert. Versuche es nochmal.");
+   try{await api("/rest/v1/events?id=eq."+e.id,{m:"PATCH",b:{plan:p,done:[]}})}catch(x){if(/done/.test(x.message)){await api("/rest/v1/events?id=eq."+e.id,{m:"PATCH",b:{plan:p}})}else throw x}
+   e.plan=p;e.done=[];saveEv()}catch(x){msg=x.message}busy="";render()};
+ el("h2","Smart-Prompt","",s);
+ const pr=smart(e),ta=el("textarea",pr,"",s);ta.rows=6;ta.readOnly=true;
+ const cp=async url=>{try{await navigator.clipboard.writeText(pr)}catch(x){ta.select()}if(url)window.open(url,"_blank")};
+ const b0=bt("Im KI-Coach starten","",s,"chat");b0.onclick=()=>send(pr);
+ const b1=bt("Kopieren, ChatGPT öffnen","s",s,"copy"),b2=bt("Kopieren, Gemini öffnen","s",s,"copy");
+ b1.onclick=()=>cp("https://chatgpt.com/?q="+encodeURIComponent(pr.slice(0,3000)));b2.onclick=()=>cp("https://gemini.google.com/app");
+ const me=el("div",msg,"err",s);me.id="me";
+ const bx=el("div","","",s);bx.style.marginTop="18px";
+ const dd=bt("Löschen","r",bx,"trash"),cl=bt("Schließen","s",bx,"x");
+ cl.onclick=()=>{open=null;msg="";render()};
+ dd.onclick=()=>{if(!dd.dataset.s){dd.dataset.s=1;dd.lastChild.textContent="Wirklich löschen?";return}
+  run(dd,"Löscht …",async()=>{try{await api("/rest/v1/events?id=eq."+e.id,{m:"DELETE"});ev=ev.filter(x=>x.id!==e.id);saveEv();open=null}catch(x){msg=x.message}render()})}}
 
 function render(){
  document.querySelectorAll("#ov").forEach(x=>x.remove());
- const a=$("#app"),n=$("#nav");a.textContent="";n.textContent="";
+ const a=$("#app"),n=$("#nav");a.textContent="";n.textContent="";a.className=an?"an":"";an=false;
  if(!S){n.hidden=true;login(a);return}
  n.hidden=false;
- [["home","🏠","Start"],["list","📅","Termine"],["imp","📥","Import"],["set","⚙️","Einstellungen"]].forEach(([k,i,t])=>{const b=el("button",null,k===tab?"on":"",n);el("span",i,"",b);el("small",t,"",b);b.onclick=()=>{tab=k;msg="";render()}});
- ({home:vHome,list:vList,imp:vImp,set:vSet})[tab](a);
+ [["home","home","Start"],["list","calendar","Termine"],["chat","chat","Coach"],["imp","down","Import"],["set","set","Mehr"]].forEach(x=>{const b=el("button",null,x[0]===tab?"on":"",n);b.append(ic(x[1],22));el("small",x[2],"",b);b.onclick=()=>{if(tab!==x[0]){tab=x[0];msg="";an=true;render();scrollTo(0,0)}}});
+ ({home:vHome,list:vList,chat:vChat,imp:vImp,set:vSet})[tab](a);
  if(open)sheet(open)}
-render();if(S)load();
+render();if(S)load(true);
 </script></body></html>
