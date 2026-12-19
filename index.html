@@ -156,6 +156,40 @@ button:hover{filter:brightness(1.025)}
 @media(min-width:860px){.grid{grid-template-columns:1fr 1fr;gap:18px}.b.a{padding:24px}}
 @media(max-width:600px){.b.a{padding:16px;border-radius:17px}.chat-pdf-btn{flex-basis:100%}#cb{bottom:calc(env(safe-area-inset-bottom) + 60px)}}
 @media(prefers-reduced-motion:reduce){.mic-btn.recording{animation:none}}
+
+/* ---------- Theme, accessible formula rendering and video cards ---------- */
+:root{--bg:#F6F7FB;--cd:#FFFFFF;--card-sub-bg:#F1F5F9;--text-main:#0F172A;--fg:#172033;--mu:#657085;--bd:#E4E8F0;--border-color:#E2E8F0;--ac:#2563EB;--rd:#B91C1C;--g:linear-gradient(135deg,#2563EB,#0D9488);--shadow:0 8px 24px rgba(15,23,42,.06);color-scheme:light}
+html[data-theme="dark"]{--bg:#080B12;--cd:#121722;--card-sub-bg:#18181F;--text-main:#F8FAFC;--fg:#F1F5F9;--mu:#A6B1C2;--bd:#293244;--border-color:#293244;--ac:#93C5FD;--rd:#FCA5A5;--g:linear-gradient(135deg,#315FC7,#0F766E);--shadow:0 8px 24px rgba(0,0,0,.24);color-scheme:dark}
+.view-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 4px}.view-head h1{margin:8px 0 4px;min-width:0}.theme-toggle{width:46px;height:46px;min-width:46px;min-height:46px;padding:0;margin:0 0 0 auto;border-radius:15px;background:var(--cd);color:var(--text-main);border:1px solid var(--border-color);box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.16,1,.3,1),background .25s,border-color .25s;flex:none}.theme-toggle:hover{transform:rotate(-8deg) translateY(-1px);filter:none}.theme-toggle:active{transform:scale(.94)}
+.card{background:var(--cd);border-color:var(--border-color);box-shadow:var(--shadow);color:var(--fg);transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .25s,border-color .25s,box-shadow .25s}
+.card.tap:hover{transform:translate3d(0,-2px,0)}
+.b.a{background:var(--cd);border-color:var(--border-color);color:var(--fg);box-shadow:var(--shadow)}
+.b.a ul,.b.a ol{background:var(--card-sub-bg);border-color:var(--border-color)}
+.b.a ul li,.b.a ol li{background:var(--card-sub-bg);border:1px solid var(--border-color);color:var(--text-main);border-radius:11px;padding:9px 12px;margin:7px 0}
+.b.a li::marker{color:var(--ac)}.b.a .mh,.b.a .mh3{color:var(--text-main);border-color:var(--border-color)}
+.b.a code{background:var(--card-sub-bg);color:var(--text-main)}.b.a pre.code{background:var(--card-sub-bg);color:var(--text-main);border-color:var(--border-color)}
+.math-inline{display:inline-block;font-family:"Cambria Math","STIX Two Math",serif;font-size:1.04em;font-style:normal;white-space:normal;color:inherit;padding:0 .06em}.math-block{display:block;width:100%;overflow-x:auto;text-align:center;padding:12px 10px;margin:12px 0;background:var(--card-sub-bg);border:1px solid var(--border-color);border-radius:12px;font:1.08em/1.6 "Cambria Math","STIX Two Math",serif;color:var(--text-main)}.math-frac{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:center;line-height:1.05;padding:0 .12em}.math-num{display:block;border-bottom:1px solid currentColor;padding:0 .16em .08em}.math-den{display:block;padding:.08em .16em 0}.math-root{display:inline-flex;align-items:center;border-top:1px solid currentColor;padding:.02em .08em 0}.math-inline sup,.math-inline sub,.math-block sup,.math-block sub{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}.math-inline sup,.math-block sup{top:-.55em}.math-inline sub,.math-block sub{bottom:-.18em}
+html[data-theme="dark"],html[data-theme="dark"] body{background:var(--bg)!important;color:var(--fg)!important}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2{color:var(--fg)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .stats .card{background:var(--cd);border-color:var(--border-color);color:var(--fg);box-shadow:var(--shadow)}
+html[data-theme="dark"] .m{color:var(--mu)}html[data-theme="dark"] .bdg{background:#17243A;color:#BFDBFE;border-color:#263A5B}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#101722;color:var(--fg);border-color:var(--border-color)}
+html[data-theme="dark"] button.s,html[data-theme="dark"] .pills button,html[data-theme="dark"] .qa button{background:#182131;border-color:var(--border-color);color:#E2E8F0}
+html[data-theme="dark"] .pills button.on{background:#1E3356;border-color:#4675BB;color:#DBEAFE}
+html[data-theme="dark"] #nav{background:rgba(13,18,29,.9);border-color:#293244;box-shadow:0 -8px 28px rgba(0,0,0,.28)}html[data-theme="dark"] #nav button{color:#A6B1C2}html[data-theme="dark"] #nav button.on{color:#BFDBFE}
+html[data-theme="dark"] #cb{background:linear-gradient(180deg,rgba(8,11,18,0),#080B12 28%)}html[data-theme="dark"] #cb textarea{background:#101722;color:var(--fg);border-color:#344157}
+html[data-theme="dark"] #sh,html[data-theme="dark"] #sh2{background:#111824;border-color:#293244;color:var(--fg)}
+html[data-theme="dark"] .seg{background:#101722;border-color:var(--border-color)}html[data-theme="dark"] .seg button{color:var(--mu)}html[data-theme="dark"] .seg button.on{background:#263449;color:#E2E8F0}
+html[data-theme="dark"] .b.a{background:var(--cd);color:var(--fg);border-color:var(--border-color)}html[data-theme="dark"] .b.a ul,html[data-theme="dark"] .b.a ol,html[data-theme="dark"] .b.a ul li,html[data-theme="dark"] .b.a ol li{background:#18181F;color:#F8FAFC;border-color:#303746}
+html[data-theme="dark"] .b.a .mh,html[data-theme="dark"] .b.a .mh3{color:#F8FAFC;border-color:#303746}html[data-theme="dark"] .coach-visual{background:#151D2B;border-color:#293244}
+html[data-theme="dark"] .kurz{background:#172B45;border-color:#2E4C73;color:#DBEAFE}html[data-theme="dark"] .kurz-label{color:#93C5FD}
+html[data-theme="dark"] .math-block{background:#18181F;border-color:#303746;color:#F8FAFC}html[data-theme="dark"] .math-inline{color:#F8FAFC}
+html[data-theme="dark"] .qn button{background:#182131;border-color:#344157;color:#CBD5E1}html[data-theme="dark"] .opt{background:#182131;border-color:#344157;color:#E2E8F0}html[data-theme="dark"] .opt.on{background:#1E3356;border-color:#4675BB}html[data-theme="dark"] .pr{background:#18181F;border-color:#303746;color:#F8FAFC}html[data-theme="dark"] .stk{background:#080B12;color:#F8FAFC}
+html[data-theme="dark"] .theme-toggle{background:#192233;color:#F8FAFC;border-color:#344157}
+.video-player{padding:14px;margin:0 0 12px}.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#080B12;border-radius:12px;overflow:hidden}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-fallback{margin-top:10px}.video-card{display:flex;align-items:center;gap:13px;width:100%;padding:12px;text-align:left;border-radius:16px;cursor:pointer}.video-card:hover{border-color:#93C5FD;transform:translate3d(0,-1px,0)}.video-thumb{width:128px;max-width:38%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#E2E8F0;flex:none}.video-info{min-width:0;display:flex;flex-direction:column;gap:4px}.video-title{font-weight:750;color:var(--text-main);line-height:1.3}.video-why{font-size:13px;color:var(--mu);line-height:1.4}.video-hint{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ac);font-weight:700;margin-top:3px}
+html[data-theme="dark"] .video-card{background:var(--cd);border-color:var(--border-color);color:var(--fg)}html[data-theme="dark"] .video-title{color:#F8FAFC}html[data-theme="dark"] .video-frame{background:#000}html[data-theme="dark"] .video-thumb{background:#202938}
+@media(max-width:520px){.video-card{align-items:flex-start}.video-thumb{width:108px}.video-why{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.card,.video-card{transition:none!important}}
 </style></head><body>
 <div id="app"></div><nav id="nav" hidden></nav>
 <script>
@@ -173,8 +207,11 @@ function currentGroqModel(){const v=LS("qm");if(!v||v==="llama-3.3-70b-versatile
 const clean=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,"").replace(/\s*(—|--+)\s*/g,", ");
 const P={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5Z"/>',down:'<path d="M12 3v12M7 10.5l5 5 5-5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>',set:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',cap:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>',spark:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="M19 15v4M17 17h4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',out:'<path d="M9 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H9M15 8l4 4-4 4M19 12H9"/>'};
 Object.assign(P,{timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20"/>',cube:'<path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7L12 2.5Z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/>',play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5v-7Z"/>',vol:'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'});
+Object.assign(P,{sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',moon:'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>'});
 P.mic='<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/>';
 const ic=(n,s)=>{const x=document.createElement("span");x.className="ic";x.innerHTML='<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';return x};
+function themeButton(){const b=el("button","","theme-toggle");b.type="button";b.append(ic(themeMode==="light"?"moon":"sun",19));b.title=themeMode==="light"?"Zum Dark Mode wechseln":"Zum Light Mode wechseln";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(themeMode==="dark"));b.onclick=()=>{applyTheme(themeMode==="light"?"dark":"light");b.replaceChildren(ic(themeMode==="light"?"moon":"sun",19));b.title=themeMode==="light"?"Zum Dark Mode wechseln":"Zum Light Mode wechseln";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(themeMode==="dark"))};return b}
+function mountThemeHeader(root){const title=root.querySelector("h1");if(!title)return;const head=el("div","","view-head");title.parentNode.insertBefore(head,title);head.append(title,themeButton())}
 const $=s=>document.querySelector(s);
 const el=(t,x,c,p)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.append(e);return e};
 const bt=(label,cls,p,icon)=>{const b=el("button","",cls||"",p);if(icon)b.append(ic(icon,18));if(label)b.append(label);return b};
@@ -182,6 +219,9 @@ const sp=(t,p)=>{el("span","","sp",p);if(t)p.append(t)};
 async function run(b,label,fn){if(b.disabled)return;const kids=Array.from(b.childNodes);b.disabled=true;b.textContent="";sp(label,b);try{await fn()}finally{if(b.isConnected){b.disabled=false;b.textContent="";kids.forEach(k=>b.append(k))}}}
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const J=k=>{try{return JSON.parse(LS(k)||"null")}catch(e){return null}};
+let themeMode=LS("theme")==="dark"?"dark":"light";
+function applyTheme(mode){themeMode=mode==="dark"?"dark":"light";document.documentElement.dataset.theme=themeMode;document.documentElement.style.colorScheme=themeMode;LS("theme",themeMode)}
+applyTheme(themeMode);
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dl=d=>Math.round((new Date(d+"T00:00:00")-new Date(today()+"T00:00:00"))/864e5);
 const lab=n=>n<0?"vorbei":n===0?"heute":n===1?"morgen":"in "+n+" Tagen";
@@ -233,16 +273,42 @@ async function toggle(e,i){
 function note(t){const n=$("#me");if(n)n.textContent=t}
 
 /* ---------- Markdown ---------- */
-function inl(s,p){const re=/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)/g;let i=0,m;
+function mathElement(tex,display){
+ const root=el(display?"div":"span","",display?"math-block":"math-inline");
+ const src=String(tex||"").trim().replace(/\\left|\\right/g,"").replace(/\\,/g," ").replace(/\\;/g," ").replace(/\\!/g,"");
+ const symbols={cdot:"·",times:"×",div:"÷",pm:"±",neq:"≠",le:"≤",leq:"≤",ge:"≥",geq:"≥",approx:"≈",infty:"∞",pi:"π",alpha:"α",beta:"β",gamma:"γ",Delta:"Δ",delta:"δ",mu:"μ",sigma:"σ",Sigma:"Σ",lambda:"λ",theta:"θ",omega:"ω",Omega:"Ω",rightarrow:"→",Rightarrow:"⇒",to:"→",degree:"°",circ:"°"};
+ function addText(parent,text){if(!text)return;parent.append(document.createTextNode(text))}
+ function renderPart(parent,text){
+  const re=/\\frac\{([^{}]+)\}\{([^{}]+)\}|\\sqrt\{([^{}]+)\}|\^\{([^{}]+)\}|_\{([^{}]+)\}|\^([A-Za-z0-9+\-])|_([A-Za-z0-9+\-])|\\([A-Za-z]+)|([A-Za-z])/g;
+  let pos=0,m;
+  while((m=re.exec(text))){addText(parent,text.slice(pos,m.index));
+   if(m[1]){const f=el("span","","math-frac",parent);renderPart(el("span","","math-num",f),m[1]);renderPart(el("span","","math-den",f),m[2])}
+   else if(m[3]){const q=el("span","","math-root",parent);q.append(document.createTextNode("√"));renderPart(q,m[3])}
+   else if(m[4]||m[6])renderPart(el("sup","","",parent),m[4]||m[6]);
+   else if(m[5]||m[7])renderPart(el("sub","","",parent),m[5]||m[7]);
+   else if(m[8])addText(parent,Object.prototype.hasOwnProperty.call(symbols,m[8])?symbols[m[8]]:m[8]);
+   else if(m[9])el("i",m[9],"",parent);
+   pos=re.lastIndex
+  }
+  addText(parent,text.slice(pos))
+ }
+ renderPart(root,src);return root
+}
+function inl(s,p){const re=/(\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)/g;let i=0,m;
  while((m=re.exec(s))){if(m.index>i)p.append(s.slice(i,m.index));const t=m[0];
-  if(t[0]==="`")el("code",t.slice(1,-1),"",p);else if(t.indexOf("**")===0)el("b",t.slice(2,-2),"",p);else el("i",t.slice(1,-1),"",p);i=re.lastIndex}
+  if(t.indexOf("$$")===0)p.append(mathElement(t.slice(2,-2),true));
+  else if(t.indexOf("\\[")===0)p.append(mathElement(t.slice(2,-2),true));
+  else if(t.indexOf("\\(")===0)p.append(mathElement(t.slice(2,-2),false));
+  else if(t[0]==="`")el("code",t.slice(1,-1),"",p);else if(t.indexOf("**")===0)el("b",t.slice(2,-2),"",p);else el("i",t.slice(1,-1),"",p);i=re.lastIndex}
  if(i<s.length)p.append(s.slice(i))}
-function md(t,p){p.textContent="";let list=null,code=null,box=null,m,summary=null;
+function md(t,p){p.textContent="";let list=null,code=null,box=null,m,summary=null,mathBuffer=null,mathClose="";
  const source=String(t).replace(/\r\n?/g,"\n").split("\n"),normalized=[];let fence=false;
  source.forEach(line=>{if(/^\s*```/.test(line)){fence=!fence;normalized.push(line);return}if(!fence){line=line.replace(/([^#\n])\s*(#{2,4})\s*(?=\S)/g,"$1\n$2 ").replace(/^(\s*#{1,4})\s*(?=\S)/,"$1 ")}normalized.push(line)});
  for(const raw of normalized){const l=raw.trimEnd();
   if(l.trim().indexOf("```")===0){code=code?null:el("pre","","code",p);list=box=null;summary=null;continue}
   if(code){code.textContent+=(code.textContent?"\n":"")+l;continue}
+  if(mathBuffer!==null){const ix=l.indexOf(mathClose);if(ix>=0){mathBuffer.push(l.slice(0,ix));p.append(mathElement(mathBuffer.join(" "),true));mathBuffer=null;mathClose="";const tail=l.slice(ix+2);if(tail.trim())inl(tail,p)}else mathBuffer.push(l);continue}
+  if(/^\s*(\$\$|\\\[)(.*)$/.test(l)){const mm=l.match(/^\s*(\$\$|\\\[)(.*)$/),close=mm[1]==="$$"?"$$":"\\]",inside=mm[2],ix=inside.indexOf(close);if(ix>=0){p.append(mathElement(inside.slice(0,ix),true));const tail=inside.slice(ix+2);if(tail.trim())inl(tail,p)}else{mathBuffer=[inside];mathClose=close}list=box=null;summary=null;continue}
   if((m=l.match(/^\s*(#{1,4})\s+(.*)/))){list=box=null;summary=null;const heading=m[2].replace(/^\*\*|\*\*$/g,"").trim();
    if(/kurz gesagt/i.test(heading)){summary=el("section","","kurz",p);el("div","KURZ GESAGT","kurz-label",summary);continue}
    if(/^merke\b/i.test(heading)){const q=el("div","","bx merksatz",p);inl(heading.replace(/^merke\s*[:：]?\s*/i,""),el("div","","",q));summary=null;continue}
@@ -252,7 +318,8 @@ function md(t,p){p.textContent="";let list=null,code=null,box=null,m,summary=nul
   if((m=l.match(/^>\s?(.*)/))){list=null;const isMerke=/^\s*MERKE\s*[:：]?/i.test(m[1]);if(isMerke){box=el("div","","bx merksatz",p);const txt=m[1].replace(/^\s*MERKE\s*[:：]?\s*/i,"");if(txt)inl(txt,el("div","","",box))}else{if(!box||!box.classList.contains("bx"))box=el("div","","bx",p);inl(m[1],el("div","","",box))}summary=null;continue}
   if(/^\s*[-_]{3,}\s*$/.test(l)){list=box=null;summary=null;el("hr","","section-rule",p);continue}
   list=box=null;if(l.trim())inl(l,el("p","","",summary||p))
- }}
+ }
+ if(mathBuffer!==null&&mathBuffer.length)p.append(mathElement(mathBuffer.join(" "),true))}
 
 /* ---------- Supabase (Sitzung bleibt gespeichert, Token erneuert sich automatisch) ---------- */
 let refP=null;
@@ -474,12 +541,15 @@ function vSet(a){
  const pl0=el("div","Bildmodell für Lernblätter (Puter)","m",c);pl0.style.margin="2px 0 6px";
  const pm=el("select",null,"",c);[["auto-rotation","Automatische Sparrotation (Standard)"],["black-forest-labs/flux-schnell","FLUX Schnell"],["google/gemini-2.5-flash-image","Gemini 2.5 Flash Image"],["openai/gpt-image-2","GPT Image 2"],["replicate:google/nano-banana-3","Nano Banana 3"]].forEach(x=>{el("option",x[1],"",pm).value=x[0]});
  pm.value=LS("pm")||"auto-rotation";if(!pm.value)pm.value="auto-rotation";
+ const hfLabel=el("div","Optionaler Hugging-Face-Token für zusätzliche PDF-Illustrationen","m",c);hfLabel.style.margin="12px 0 5px";
+ const hf=el("input",null,"",c);hf.type="password";hf.placeholder="hf_…";hf.value=LS("hf")||"";hf.autocomplete="off";
+ const hfInfo=el("div","Der Token wird in diesem Browser gespeichert. Inference-Provider benötigen passende Token-Berechtigungen und können Guthaben oder Kosten voraussetzen.","m",c);hfInfo.style.margin="-4px 0 10px";
  const st=el("div","","m",c);
  const sv=bt("Speichern","",c,"check"),ts=bt("Testen","s",c);
- const save=()=>{LS("qk",k.value.trim());LS("qm",m.value.trim()||GROQ_DEFAULT);LS("pm",pm.value||"google/gemini-2.5-flash-image")};
+ const save=()=>{LS("qk",k.value.trim());LS("qm",m.value.trim()||GROQ_DEFAULT);LS("pm",pm.value||"auto-rotation");LS("hf",hf.value.trim())};
  sv.onclick=()=>{save();st.className="ok";st.textContent="Gespeichert."};
  ts.onclick=()=>run(ts,"Teste …",async()=>{save();try{await groq([{role:"user",content:"Antworte nur mit: OK"}]);st.className="ok";st.textContent="Verbindung funktioniert."}catch(e){st.className="err";st.textContent=e.message}});
- const pn=el("div","Standardmäßig rotiert die App bei jeder zusätzlichen Illustration ein sparsames Bildmodell. FLUX Schnell, Gemini 2.5 Flash Image, GPT Image 2 und Nano Banana 3 werden bei Verfügbarkeit verwendet. Die Bildgenerierung kann Puter-Nutzung kosten; SVG-Diagramme und Wikimedia-Abbildungen benötigen keine Puter-Bildgenerierung.","m",a);pn.style.margin="0 0 10px";
+ const pn=el("div","Zusätzliche Illustrationen sind optional. Puter rotiert pro Bild zwischen FLUX Schnell, Gemini 2.5 Flash Image und GPT Image 2. Hugging Face kann mit eigenem Token eine weitere Illustration erzeugen. Die SVG-Diagramme und Wikimedia-Abbildungen benötigen keine Bild-KI. Hugging-Face-Inference ist nicht in jedem Konto kostenlos und kann Guthaben oder kostenpflichtige Credits voraussetzen.","m",a);pn.style.margin="0 0 10px";
  const d=el("div","","card",a);el("b","Konto","",d);const em=el("div",S.email||"","m",d);em.style.margin="2px 0 8px";
  const lo=bt("Abmelden","r",d,"out");lo.onclick=out;
  const t=el("div","Tastatur: Enter sendet im KI-Coach (Umschalt+Enter für Zeilenumbruch), Esc schließt Fenster.","m",a);t.style.marginTop="14px"}
@@ -620,12 +690,16 @@ function dlg(title){const o=el("div","","",document.body);o.id="ov2";const s=el(
  const close=()=>{ttsStop();o.remove()};x.onclick=close;o.onclick=e=>{if(e.target===o)close()};return{body:el("div","","",s),close}}
 const puterLoad=()=>window.puter?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://js.puter.com/v2/";s.onload=res;s.onerror=()=>rej(new Error("Puter konnte nicht geladen werden."));document.head.append(s)});
 const IMGSTYLE="Clean minimalist editorial textbook illustration on solid off-white background (#FAF8F5), flat vector aesthetic, muted gold, slate navy and terracotta accents, crisp geometric lines, zero text, no words, no letters, no labels, no 3D render, no clutter";
-const PUTER_ROTATION=["black-forest-labs/flux-schnell","google/gemini-2.5-flash-image","openai/gpt-image-2","replicate:google/nano-banana-3"];
+const PUTER_ROTATION=["black-forest-labs/flux-schnell","google/gemini-2.5-flash-image","openai/gpt-image-2"];
 async function pimg(p){await puterLoad();const selected=LS("pm")||"auto-rotation",pr=IMGSTYLE+". Subject: "+p;
- const start=selected==="auto-rotation"?(Number(LS("pm-index"))||0)%PUTER_ROTATION.length:0;
- const pool=selected==="auto-rotation"?PUTER_ROTATION.slice(start).concat(PUTER_ROTATION.slice(0,start)):[selected];let last=null;
- for(let i=0;i<pool.length;i++){const model=pool[i];try{const opts={model};if(model==="replicate:google/nano-banana-3")opts.quality="1K";const im=await puter.ai.txt2img(pr,opts);if(selected==="auto-rotation")LS("pm-index",String((PUTER_ROTATION.indexOf(model)+1)%PUTER_ROTATION.length));return await toImageData(im.src)}catch(e){last=e}}
- throw new Error("Keines der ausgewählten Puter-Bildmodelle war verfügbar: "+emsg(last))}
+ const ix=(Number(LS("pm-index"))||0)%PUTER_ROTATION.length,model=selected==="auto-rotation"?PUTER_ROTATION[ix]:selected,opts={model};
+ try{const im=await puter.ai.txt2img(pr,opts);if(selected==="auto-rotation")LS("pm-index",String((ix+1)%PUTER_ROTATION.length));return await toImageData(im.src)}catch(e){if(selected==="auto-rotation")LS("pm-index",String((ix+1)%PUTER_ROTATION.length));throw new Error("Das ausgewählte Puter-Bildmodell war nicht verfügbar: "+emsg(e))}}
+let hfSdkPromise=null;
+async function hfimg(p){const token=LS("hf")||"";if(!/^hf_[A-Za-z0-9]{10,}$/.test(token))throw new Error("Kein gültiger Hugging-Face-Token unter Mehr eingetragen.");
+ if(!hfSdkPromise)hfSdkPromise=import("https://cdn.jsdelivr.net/npm/@huggingface/inference/+esm").catch(e=>{hfSdkPromise=null;throw e});
+ const mod=await hfSdkPromise,Client=mod.InferenceClient||(mod.default&&mod.default.InferenceClient);if(!Client)throw new Error("Hugging-Face-Client konnte nicht geladen werden.");
+ const client=new Client(token),blob=await client.textToImage({provider:"auto",model:"black-forest-labs/FLUX.1-schnell",inputs:IMGSTYLE+". Subject: "+p,parameters:{width:1024,height:768,num_inference_steps:4}});
+ if(!(blob instanceof Blob))throw new Error("Hugging Face hat kein Bild geliefert.");return dataUrlFromBlob(blob)}
 function blatt(o){const{body}=dlg("Visuelles Lernblatt");
  const t=el("input",null,"",body);t.placeholder="Thema";t.value=o.topic||"";
  const f=el("input",null,"",body);f.placeholder="Fach";f.value=o.subject||"";
@@ -642,8 +716,11 @@ function blatt(o){const{body}=dlg("Visuelles Lernblatt");
    const im=[],svgCount=dgList(d).length;let commons=[];
    try{st.textContent="Passende freie Fachabbildungen werden gesucht …";commons=await commonsIllustration(t.value.trim(),f.value.trim())}catch(e){ie="Wikimedia-Abbildungen waren nicht erreichbar; das Lernblatt wird mit den SVG-Diagrammen fortgesetzt."}
    commons.slice(0,1).forEach(x=>im.push(x));
-   const room=2;
-   if(cb.checked&&A(d.bilder).length&&room){for(let i=0;i<Math.min(room,d.bilder.length);i++){st.textContent="Erklärende Konzeptillustration "+(i+1)+" wird erzeugt …";const b=d.bilder[i],pp=b&&typeof b==="object"?b.p:b;if(!pp)break;try{const src=await pimg(String(pp));im.push({src,alt:String(b.u||"Konzeptillustration"),caption:String(b.u||"Konzeptionelle Lehrbuchillustration")})}catch(e){ie=(ie?ie+" ":"")+"Puter-Illustrationen waren nicht möglich ("+emsg(e)+").";break}}}
+   const room=2,planned=A(d.bilder).slice(0,room),hfToken=LS("hf")||"";let aiUsed=0;
+   if(cb.checked&&planned.length){
+    if(hfToken&&/^hf_[A-Za-z0-9]{10,}$/.test(hfToken)){const b=planned[0],pp=b&&typeof b==="object"?b.p:b;if(pp){st.textContent="Zusätzliche Fachillustration über Hugging Face wird erzeugt …";try{const src=await hfimg(String(pp));im.push({src,alt:String(b.u||"Fachillustration"),caption:String(b.u||"Zusätzliche Fachillustration")});aiUsed=1}catch(e){ie="Hugging-Face-Illustration nicht verfügbar; Puter wird als Fallback verwendet. "+emsg(e)}}}
+    for(let i=aiUsed;i<planned.length;i++){const b=planned[i],pp=b&&typeof b==="object"?b.p:b;if(!pp)continue;st.textContent="Erklärende Konzeptillustration "+(i+1)+" wird erzeugt …";try{const src=await pimg(String(pp));im.push({src,alt:String(b.u||"Konzeptillustration"),caption:String(b.u||"Konzeptionelle Lehrbuchillustration")})}catch(e){ie=(ie?ie+" ":"")+"Puter-Illustration nicht möglich ("+emsg(e)+").";break}}
+   }
    const sj=f.value.trim(),html=blattHtml(d,im,sj,false,n.value.trim()),full=blattHtml(d,im,sj,true,n.value.trim());
    st.className=ie?"err":"ok";st.textContent=ie||"Fertig. Prüfe die Vorschau.";
    const fr=el("iframe","","fr",out);fr.setAttribute("sandbox","");fr.srcdoc=html;
@@ -652,14 +729,26 @@ function blatt(o){const{body}=dlg("Visuelles Lernblatt");
    const vo=bt("Vorlesen","s",out,"vol");vo.onclick=()=>speak(blattText(d),vo);
    el("div","Im neuen Tab auf Als PDF speichern tippen. Auf dem iPhone: Teilen, Drucken, dann die Vorschau mit zwei Fingern aufziehen und sichern.","m",out).style.marginTop="8px"
   }catch(e){st.className="err";st.textContent=e instanceof SyntaxError?"Die KI-Antwort war nicht lesbar. Versuche es nochmal.":emsg(e)}})}
+const INVIDIOUS_INSTANCES=["https://invidious.tiekoetter.com","https://invidious.nerdvpn.de","https://inv.nadeko.net","https://yt.chocolatemoo53.com"];
+async function invidiousSearch(query){let lastError=null;
+ for(const base of INVIDIOUS_INSTANCES){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5200);
+  try{const url=base+"/api/v1/search?type=video&page=1&q="+encodeURIComponent(query);const r=await fetch(url,{headers:{Accept:"application/json"},signal:controller.signal});if(!r.ok)throw new Error("Suchdienst antwortet mit "+r.status);const data=await r.json();const rows=Array.isArray(data)?data.filter(v=>v&&v.type==="video"&&v.videoId):[];if(rows.length)return rows.slice(0,5)}
+  catch(e){lastError=e}finally{clearTimeout(timer)}}
+ throw new Error(lastError&&lastError.name==="AbortError"?"Die freien Videosuchdienste antworten derzeit nicht.":"Die freien Videosuchdienste sind derzeit nicht erreichbar.")}
+function videoPlayer(player,v){player.textContent="";const title=el("b",v.title||"Video abspielen","",player);title.style.display="block";title.style.marginBottom="9px";const frame=el("div","","video-frame",player),f=el("iframe",null,"",frame);f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.videoId)+"?autoplay=1&rel=0&playsinline=1";f.title=v.title||"Erklärvideo";f.loading="lazy";f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;
+ const a=el("a","Auf YouTube öffnen","btn video-fallback",player);a.href="https://www.youtube.com/watch?v="+encodeURIComponent(v.videoId);a.target="_blank";a.rel="noopener noreferrer";a.prepend(ic("out",16))}
 function videos(o){const{body}=dlg("Beste Erklärvideos");const lg=/Ital/.test(o.subject)?"Italienisch":/Engl/.test(o.subject)?"Englisch":"Deutsch";
- const h=el("div","Thema: "+o.topic+" · Sprache der Videos: "+lg,"m",body),out=el("div","","",body);out.style.marginTop="12px";
- (async()=>{const w=el("div","","m",out);sp("Die KI sucht passende Videotypen …",w);
+ el("div","Thema: "+o.topic+" · Sprache der Videos: "+lg,"m",body);const player=el("div","Wähle eine Videokarte, um das Video hier abzuspielen.","video-player card",body),out=el("div","","",body);out.style.marginTop="12px";
+ (async()=>{const w=el("div","","m",out);sp("Die KI erstellt gezielte Suchbegriffe und sucht echte Videos …",w);
   try{const r=JSON.parse((await groq([{role:"user",content:"Ein Schüler der Maturaklasse lernt: "+o.topic+" (Fach "+(o.subject||"allgemein")+"). Empfiehl genau 3 unterschiedliche, gezielte Arten von kurzen, prägnanten YouTube-Erklärvideos dazu. Sprache der Videos: "+lg+". Antworte ausschließlich mit JSON: {\"videos\":[{\"stil\":\"Kanal-Stil in einem Satz (Art des Kanals, Länge, Didaktik)\",\"suche\":\"exakter YouTube-Suchbegriff in der Sprache "+lg+"\",\"warum\":\"ein Satz, wofür dieses Video hilft\"}]}. Erfinde keine konkreten Kanalnamen oder Videotitel. "+FMT0}],{json:true})).trim());
-   out.textContent="";const v=A(r.videos).filter(x=>x&&x.suche).slice(0,3);if(!v.length)throw new Error("Keine Empfehlungen erhalten.");
-   v.forEach((x,i)=>{const c=el("div","","card",out);el("b","Video-Empfehlung "+(i+1),"",c);const p=el("div",x.stil,"",c);p.style.margin="4px 0";el("div",x.warum,"m",c);const s=el("div","Suchbegriff: "+x.suche,"m",c);s.style.margin="4px 0 8px";
-    const a=el("a","Auf YouTube suchen","btn",c);a.prepend(ic("play",18));a.href="https://www.youtube.com/results?search_query="+encodeURIComponent(x.suche);a.target="_blank";a.rel="noopener"})}
-  catch(e){out.textContent="";el("div",e instanceof SyntaxError?"Die KI-Antwort war nicht lesbar. Schließe das Fenster und versuche es nochmal.":emsg(e),"err",out)}})()}
+   const suggestions=A(r.videos).filter(x=>x&&x.suche).slice(0,3);if(!suggestions.length)throw new Error("Keine Empfehlungen erhalten.");out.textContent="";
+   const found=await Promise.all(suggestions.map(async x=>{try{return{suggestion:x,video:(await invidiousSearch(x.suche))[0]}}catch(e){return{suggestion:x,video:null}}}));
+   found.forEach((item,i)=>{const x=item.suggestion,v=item.video,c=el("div","","card video-card",out);c.style.cursor=v?"pointer":"default";
+    if(v){const img=el("img",null,"video-thumb",c);img.src="https://i.ytimg.com/vi/"+encodeURIComponent(v.videoId)+"/hqdefault.jpg";img.alt="Vorschaubild: "+(v.title||x.suche);img.loading="lazy";img.onerror=()=>{img.style.display="none"};const info=el("div","","video-info",c);el("div",v.title||"Erklärvideo","video-title",info);el("div",v.author||"YouTube-Kanal","m",info);el("div","Empfehlung "+(i+1)+": "+x.warum,"video-why",info);const hint=el("div","Im Lernstudio abspielen","video-hint",info);hint.append(ic("play",14));c.onclick=()=>videoPlayer(player,v);c.setAttribute("role","button");c.tabIndex=0;c.setAttribute("aria-label","Video abspielen: "+(v.title||x.suche));c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();videoPlayer(player,v)}}}
+    else{el("b","Video-Suche "+(i+1),"",c);el("div",x.warum,"m",c);const link=el("a","Auf YouTube suchen","btn",c);link.href="https://www.youtube.com/results?search_query="+encodeURIComponent(x.suche);link.target="_blank";link.rel="noopener noreferrer"}}
+    );
+   if(found.every(x=>!x.video))el("div","Die öffentlichen Suchdienste sind vorübergehend nicht erreichbar. Die Suchlinks bleiben verfügbar.","err",out)
+  }catch(e){out.textContent="";el("div",e instanceof SyntaxError?"Die KI-Antwort war nicht lesbar. Schließe das Fenster und versuche es erneut.":emsg(e),"err",out)}})()}
 function modell(o){const{body}=dlg("Interaktives Modell");el("div",o.topic+" ("+o.subject+"). Das Modell wird von der KI erzeugt und kann Fehler enthalten.","m",body);const out=el("div","","",body);out.style.marginTop="10px";
  const go=async()=>{out.textContent="";const w=el("div","","m",out);sp("Das Modell wird erstellt, das dauert einen Moment …",w);
   try{let c=await groq([{role:"user",content:"Erzeuge ein vollständiges, eigenständiges HTML-Dokument (nur ein Dokument, keine externen Ressourcen, kein Netzwerkzugriff) mit einem interaktiven Lernmodell zum Thema: "+o.topic+" (Fach "+o.subject+"). Anforderungen: 1. Oben ein kurzer Titel und ein Satz, was man beobachten soll. 2. Ein Canvas in voller Containerbreite (devicePixelRatio beachten, bei Größenänderung neu zeichnen) mit sichtbaren Koordinatenachsen, Skalenstrichen, Zahlenwerten an den Achsen und Achsenbeschriftungen mit Größe und Einheit (zum Beispiel t in s, h in m, x, f(x)). 3. Zwei bis drei Schieberegler (input type=range), jeder mit Beschriftung, Einheit, sichtbarem Minimum und Maximum und einer großen Live-Wertanzeige; Regler mindestens 44 Pixel hoch und gut mit dem Finger bedienbar. 4. Eine Leiste mit Start/Pause (Play) und Zurücksetzen (Reset setzt alle Regler auf die Startwerte und die Animation auf den Anfang). Zeitabhängige Modelle laufen per requestAnimationFrame; bei statischen Funktionen lässt Play einen Parameter automatisch durchlaufen. 5. Unter dem Canvas eine Live-Anzeige der wichtigsten berechneten Größen. 6. Heller Hintergrund (#F6F7FB), weiße Karten, dunkle Schrift (#172033), Akzentfarbe #2563EB, Schrift mindestens 14 Pixel, Eingabeelemente 16 Pixel. 7. Alle sichtbaren Texte auf Deutsch, fachlich korrekt, ohne Emojis und ohne Gedankenstriche. Gib ausschließlich den HTML-Code aus."}],{raw:true});
@@ -812,10 +901,11 @@ function render(){
  ttsStop();if(tab!=="chat"&&speechRecorder&&speechRecorder.state==="recording")speechRecorder.stop();
  document.querySelectorAll("#ov").forEach(x=>x.remove());
  const a=$("#app"),n=$("#nav");a.textContent="";n.textContent="";a.className=an?"an":"";an=false;
- if(!S){n.hidden=true;login(a);return}
+ if(!S){n.hidden=true;login(a);mountThemeHeader(a);return}
  n.hidden=false;
  [["home","home","Start"],["list","calendar","Termine"],["chat","chat","Coach"],["med","timer","MedAT"],["imp","down","Import"],["set","set","Mehr"]].forEach(x=>{const b=el("button",null,x[0]===tab?"on":"",n);b.append(ic(x[1],22));el("small",x[2],"",b);b.onclick=()=>{if(tab!==x[0]){tab=x[0];msg="";an=true;render();scrollTo(0,0)}}});
  ({home:vHome,list:vList,chat:vChat,med:vMed,imp:vImp,set:vSet})[tab](a);
+ mountThemeHeader(a);
  if(open)sheet(open)}
 render();if(S)load(true);
 </script></body></html>
