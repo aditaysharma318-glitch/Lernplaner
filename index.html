@@ -190,6 +190,9 @@ html[data-theme="dark"] .theme-toggle{background:#192233;color:#F8FAFC;border-co
 html[data-theme="dark"] .video-card{background:var(--cd);border-color:var(--border-color);color:var(--fg)}html[data-theme="dark"] .video-title{color:#F8FAFC}html[data-theme="dark"] .video-frame{background:#000}html[data-theme="dark"] .video-thumb{background:#202938}
 @media(max-width:520px){.video-card{align-items:flex-start}.video-thumb{width:108px}.video-why{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.theme-toggle,.card,.video-card{transition:none!important}}
+
+/* Add-on UI: Lernwerkzeuge */
+.focus-widget{padding:20px!important}.focus-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.focus-kicker,.flash-kicker{font-size:10px;font-weight:850;letter-spacing:.14em;color:var(--ac);margin-bottom:4px}.focus-stats{display:flex;gap:16px;text-align:right}.focus-stat-value{font-size:17px;color:var(--text-main)}.focus-center{display:flex;align-items:center;gap:20px;margin-top:18px}.focus-ring{width:112px;height:112px;position:relative;flex:none}.focus-ring svg{width:100%;height:100%}#focus-progress{stroke-dasharray:295.3;stroke-dashoffset:295.3;transition:stroke-dashoffset .45s cubic-bezier(.16,1,.3,1)}.focus-time{position:absolute;inset:0;display:grid;place-items:center;font-size:23px;font-weight:800;letter-spacing:-.04em;color:var(--text-main);font-variant-numeric:tabular-nums}.focus-options{display:grid;grid-template-columns:1fr;gap:7px;flex:1;min-width:0}.focus-options select{margin:0}.focus-buttons{display:flex;gap:8px;margin-top:14px}.focus-buttons button{flex:1;margin:0}.focus-buttons button.s{background:var(--card-sub-bg);color:var(--text-main);border-color:var(--border-color)}.archive-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.archive-actions button{margin:0}.archive-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border-color)}.archive-row:first-of-type{margin-top:5px}.archive-row b{min-width:0;overflow-wrap:anywhere}.archive-row button{margin:0;min-height:38px;padding:7px 12px;flex:none}.flash-scene{perspective:1100px;width:100%;min-height:255px;cursor:pointer;touch-action:pan-y;margin:8px 0 14px}.flash-inner{position:relative;min-height:255px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.16,1,.3,1)}.flash-inner.is-flipped{transform:rotateY(180deg)}.flash-face{position:absolute;inset:0;min-height:255px;padding:25px;border:1px solid var(--border-color);border-radius:22px;background:var(--cd);box-shadow:var(--shadow);backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;overflow:auto;color:var(--text-main)}.flash-back{transform:rotateY(180deg);background:var(--card-sub-bg)}.flash-answer{color:var(--text-main);font-size:17px;line-height:1.55}.flash-answer p{margin:0 0 9px}.flash-answer p:last-child{margin-bottom:0}.flash-back .flash-kicker{flex:none}.flash-text{font-size:22px;font-weight:700;line-height:1.45;text-align:center;margin:auto}.flash-back .flash-text{font-size:17px;text-align:left}.flash-controls{display:flex;flex-wrap:wrap;gap:8px}.flash-controls button{flex:1;margin:0;min-width:105px}.flash-controls button.r{background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3}.flash-controls button.s{background:var(--card-sub-bg);color:var(--text-main);border:1px solid var(--border-color)}.exam-question{padding:18px!important;line-height:1.65}.exam-controls{display:flex;gap:8px;margin-bottom:8px}.exam-controls button{margin:0}.exam-score{font-size:32px;font-weight:850;color:var(--ac);letter-spacing:-.04em}.exam-question+textarea{min-height:135px}.short{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:12px;color:#1E3A5F}.archive-image-note{padding:8px;background:#F1F5F9;color:#64748B;border-radius:8px;font-size:12px}@media(max-width:520px){.focus-top{display:block}.focus-stats{text-align:left;margin-top:12px}.focus-center{gap:12px}.focus-ring{width:96px;height:96px}.focus-time{font-size:20px}.flash-face{padding:18px}.flash-text{font-size:19px}.flash-back .flash-text{font-size:16px}}@media(prefers-reduced-motion:reduce){.flash-inner,#focus-progress{transition:none!important}}
 </style></head><body>
 <div id="app"></div><nav id="nav" hidden></nav>
 <script>
@@ -208,6 +211,7 @@ const clean=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-
 const P={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5Z"/>',down:'<path d="M12 3v12M7 10.5l5 5 5-5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>',set:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',cap:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>',spark:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="M19 15v4M17 17h4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',out:'<path d="M9 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H9M15 8l4 4-4 4M19 12H9"/>'};
 Object.assign(P,{timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20"/>',cube:'<path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7L12 2.5Z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/>',play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5v-7Z"/>',vol:'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'});
 Object.assign(P,{sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',moon:'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>'});
+Object.assign(P,{layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',square:'<rect x="5" y="5" width="14" height="14" rx="2"/>',"arrow-right":'<path d="M5 12h14M13 6l6 6-6 6"/>',"refresh-ccw":'<path d="M3 7v5h5M21 17v-5h-5"/><path d="M5 12a7 7 0 0 1 12-4l1 1M19 12a7 7 0 0 1-12 4l-1-1"/>'});
 P.mic='<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/>';
 const ic=(n,s)=>{const x=document.createElement("span");x.className="ic";x.innerHTML='<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';return x};
 function themeButton(){const b=el("button","","theme-toggle");b.type="button";b.append(ic(themeMode==="light"?"moon":"sun",19));b.title=themeMode==="light"?"Zum Dark Mode wechseln":"Zum Light Mode wechseln";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(themeMode==="dark"));b.onclick=()=>{applyTheme(themeMode==="light"?"dark":"light");b.replaceChildren(ic(themeMode==="light"?"moon":"sun",19));b.title=themeMode==="light"?"Zum Dark Mode wechseln":"Zum Light Mode wechseln";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(themeMode==="dark"))};return b}
@@ -897,14 +901,216 @@ function mSim(a){
   catch(e){st.textContent=e instanceof SyntaxError?"Die KI-Antwort war nicht lesbar. Versuche es nochmal.":emsg(e)}})}
 
 
+/* ---------- Zusätzliche Lernwerkzeuge: Karteikarten, Prüfung, Fokus, Bibliothek ---------- */
+const ARCHIVE_KEY="study.archive.v1";
+const archiveRead=()=>{const v=J(ARCHIVE_KEY);return v&&typeof v==="object"?{scripts:A(v.scripts),decks:A(v.decks)}:{scripts:[],decks:[]}};
+function archiveWrite(data){
+ data.scripts=A(data.scripts).slice(-6);data.decks=A(data.decks).slice(-24);
+ let raw=JSON.stringify(data),result=LS(ARCHIVE_KEY,raw);
+ while(result===null&&data.scripts.length>1){data.scripts.shift();raw=JSON.stringify(data);result=LS(ARCHIVE_KEY,raw)}
+ if(result===null)throw new Error("Der lokale Speicher ist voll. Lösche ältere Lernblätter in der Bibliothek und versuche es erneut.");
+}
+function compactArchiveHTML(html){
+ let out=String(html||"");
+ out=out.replace(/<img\b([^>]*?)src=["']data:image\/[\s\S]*?["']([^>]*)>/gi,'<div class="archived-image-note">Die eingebettete Fachabbildung wurde im Archiv aus Speichergründen ausgelassen.</div>');
+ if(out.length>330000)out=out.replace(/<svg[\s\S]*?<\/svg>/gi,'<p class="archived-image-note">Ein Vektorschaubild wurde zur Speicheroptimierung ausgelassen.</p>');
+ return out;
+}
+function archiveScript(item){
+ const data=archiveRead(),now=Date.now(),id="script-"+now+"-"+Math.random().toString(36).slice(2,7);
+ data.scripts.push({id,title:String(item.title||"Lernblatt"),subject:String(item.subject||""),createdAt:now,source:String(item.source||""),html:compactArchiveHTML(item.html)});
+ archiveWrite(data);return id;
+}
+function archiveDeck(deck){const data=archiveRead();const i=data.decks.findIndex(x=>x.id===deck.id);if(i>=0)data.decks[i]=deck;else data.decks.push(deck);archiveWrite(data)}
+function removeArchiveItem(type,id){const data=archiveRead();if(type==="script")data.scripts=data.scripts.filter(x=>x.id!==id);else data.decks=data.decks.filter(x=>x.id!==id);archiveWrite(data);render()}
+function openArchivedScript(id){const item=archiveRead().scripts.find(x=>x.id===id);if(!item)return;const url=URL.createObjectURL(new Blob([item.html],{type:"text/html;charset=utf-8"}));const w=window.open(url,"_blank");if(!w){const d=dlg(item.title);const f=el("iframe","","fr",d.body);f.srcdoc=item.html;f.style.height="72vh"}setTimeout(()=>URL.revokeObjectURL(url),120000)}
+function currentChatSource(){const u=chat.slice().reverse().find(x=>x.role==="user"),a=chat.slice().reverse().find(x=>x.role==="assistant"&&x.content);return{topic:String((u&&(u.show||u.content))||"Lernthema").slice(0,180),content:String((a&&a.content)||"").slice(0,14000)}}
+function cardJSON(text){let s=String(text||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```\s*$/i,"");return JSON.parse(s)}
+async function generateFlashcards(topic,subject,source){
+ const t=String(topic||"").trim();if(!t)throw new Error("Gib zuerst ein Thema ein.");
+ const prompt="Erstelle ein hochwertiges Spaced-Repetition-Karteikartenset für die Maturaklasse. Thema: "+t+". Fach: "+(subject||"allgemein")+". Ausgangsmaterial: "+String(source||t).slice(0,12500)+". Erzeuge 10 bis 15 kompakte, präzise Frage-Antwort-Karten. Eine Karte prüft jeweils genau einen zentralen Begriff, Mechanismus, Zusammenhang, eine Formel oder Anwendung. Die Vorderseite enthält nur eine eindeutige Frage. Die Rückseite enthält eine fachlich korrekte, gut merkbare Antwort mit nötigen Bedingungen oder einem kurzen Beispiel. Vermeide triviale Fragen, Dopplungen und unklare Formulierungen. Antworte ausschließlich als JSON: {\"title\":\"Deckname\",\"cards\":[{\"front\":\"Frage\",\"back\":\"Antwort\"}]}. Keine Emojis. Keine Gedankenstriche als Aufzählungszeichen. "+FMT0;
+ const result=cardJSON(await groq([{role:"user",content:prompt}],{json:true}));
+ const cards=A(result.cards).filter(x=>x&&String(x.front||"").trim()&&String(x.back||"").trim()).slice(0,15).map((x,i)=>({id:"c-"+Date.now()+"-"+i,front:clean(String(x.front).trim()),back:clean(String(x.back).trim()),repetitions:0,interval:0,ease:2.5,dueAt:Date.now(),lastRating:null}));
+ if(cards.length<8)throw new Error("Die KI hat zu wenige brauchbare Karten geliefert. Bitte versuche es erneut.");
+ const deck={id:"deck-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),title:clean(String(result.title||t+" · Karteikarten")),subject:String(subject||""),createdAt:Date.now(),cards};
+ archiveDeck(deck);openDeck(deck.id,true);return deck;
+}
+function cardRating(card,rating){
+ const now=Date.now();
+ if(rating==="again"){card.repetitions=0;card.interval=0.007;card.ease=Math.max(1.3,(card.ease||2.5)-.2);card.dueAt=now+10*60*1000}
+ else if(rating==="good"){card.interval=card.repetitions===0?1:card.repetitions===1?3:Math.max(1,Math.round((card.interval||3)*(card.ease||2.5)));card.repetitions=(card.repetitions||0)+1;card.dueAt=now+card.interval*86400000}
+ else{card.interval=card.repetitions===0?3:card.repetitions===1?6:Math.max(2,Math.round((card.interval||6)*((card.ease||2.5)+.3)));card.repetitions=(card.repetitions||0)+1;card.ease=Math.min(3.2,(card.ease||2.5)+.15);card.dueAt=now+card.interval*86400000}
+ card.lastRating=rating;card.lastReviewed=now;
+}
+function openDeck(deckId,allCards){
+ document.querySelectorAll("#ov2").forEach(x=>x.remove());
+ const deck=archiveRead().decks.find(x=>x.id===deckId);if(!deck)return;
+ const data=Array.isArray(deck.cards)?deck.cards:[],now=Date.now();let queue=data.map((c,i)=>i).filter(i=>allCards||!data[i].dueAt||data[i].dueAt<=now);
+ if(!queue.length)queue=data.map((c,i)=>i);
+ if(!queue.length)return;
+ const dlg0=dlg(deck.title||"Karteikarten"),body=dlg0.body;let cursor=0,flipped=false,againCount={};
+ const progress=el("div","","m",body),scene=el("div","","flash-scene",body),inner=el("div","","flash-inner",scene),front=el("div","","flash-face flash-front",inner),back=el("div","","flash-face flash-back",inner),answerContent=el("div","","flash-answer",back),controls=el("div","","flash-controls",body),status=el("div","","m",body);
+ progress.style.margin="0 0 12px";status.style.marginTop="10px";
+ const save=()=>archiveDeck(deck);
+ function draw(){
+  if(cursor>=queue.length){
+   scene.style.display="none";controls.textContent="";progress.textContent="Wiederholung abgeschlossen";status.textContent="Alle Karten dieser Runde wurden bearbeitet. Deine Bewertungen und Wiederholungsintervalle sind gespeichert.";
+   const again=bt("Deck erneut durchgehen","",controls,"refresh-ccw");again.onclick=()=>openDeck(deckId,true);
+   const close=bt("Schließen","s",controls,"x");close.onclick=dlg0.close;return;
+  }
+  const c=deck.cards[queue[cursor]];flipped=false;inner.classList.remove("is-flipped");front.textContent="";back.textContent="";
+  el("div","FRAGE","flash-kicker",front);el("div",c.front,"flash-text",front);
+  el("div","ANTWORT","flash-kicker",back);answerContent.textContent="";md(c.back,answerContent);
+  progress.textContent="Karte "+(cursor+1)+" von "+queue.length+" · "+(deck.subject||"Allgemein");
+  controls.textContent="";const reveal=bt("Antwort anzeigen","",controls,"eye");reveal.onclick=()=>{flipped=true;inner.classList.add("is-flipped");drawRatings()};
+  status.textContent="Denke zuerst selbst nach. Tippe auf die Karte oder auf Antwort anzeigen.";
+ }
+ function drawRatings(){controls.textContent="";[
+  ["again","Nochmal","r"],["good","Gut","s"],["perfect","Sitzt perfekt",""]
+ ].forEach(([key,label,cls])=>{const b=bt(label,cls,controls);b.onclick=()=>{
+   const c=deck.cards[queue[cursor]];cardRating(c,key);save();
+   if(key==="again"&&(againCount[queue[cursor]]||0)<1){againCount[queue[cursor]]=(againCount[queue[cursor]]||0)+1;queue.push(queue[cursor])}
+   cursor++;draw();
+  }});status.textContent="Wie sicher konntest du die Antwort erinnern? Bewerte ehrlich."}
+ scene.onclick=()=>{if(!flipped){flipped=true;inner.classList.add("is-flipped");drawRatings()}};
+ let startX=0;scene.addEventListener("pointerdown",e=>{startX=e.clientX});scene.addEventListener("pointerup",e=>{const dx=e.clientX-startX;if(Math.abs(dx)>55&&flipped){const c=deck.cards[queue[cursor]];cardRating(c,dx<0?"good":"again");save();cursor++;draw()}});
+ draw();
+}
+function vLibrary(a){
+ el("h1","Bibliothek","",a);el("div","Deine lokal gespeicherten Lehrbuch-Lernblätter und Spaced-Repetition-Karteikarten.","m",a);
+ const data=archiveRead();
+ const head=el("div","","dh",a);el("b","Gespeicherte Skripte ("+data.scripts.length+")","",head);
+ if(!data.scripts.length)el("div","Noch keine Lernblätter gespeichert. Erstelle ein visuelles Lernblatt im Coach oder bei einem Termin.","m",a);
+ data.scripts.slice().reverse().forEach(x=>{const c=el("div","","card",a);el("b",x.title,"",c);el("div",[x.subject,new Date(x.createdAt).toLocaleDateString("de-DE")].filter(Boolean).join(" · "),"m",c);const row=el("div","","archive-actions",c);const openB=bt("Skript öffnen","",row,"book");openB.onclick=()=>openArchivedScript(x.id);const remove=bt("Löschen","r",row,"trash");remove.onclick=()=>removeArchiveItem("script",x.id)});
+ const h=el("div","","dh",a);el("b","Karteikarten-Sets ("+data.decks.length+")","",h);
+ if(!data.decks.length)el("div","Noch keine Karteikarten-Sets gespeichert. Generiere sie mit einem Klick im KI-Coach oder im Lernblatt.","m",a);
+ data.decks.slice().reverse().forEach(x=>{const c=el("div","","card",a);el("b",x.title,"",c);el("div",(x.subject?x.subject+" · ":"")+x.cards.length+" Karten · "+new Date(x.createdAt).toLocaleDateString("de-DE"),"m",c);const due=x.cards.filter(q=>!q.dueAt||q.dueAt<=Date.now()).length;el("div",due+" Karten fällig zur Wiederholung","m",c).style.marginTop="4px";const row=el("div","","archive-actions",c);const openB=bt("Karten lernen","",row,"layers");openB.onclick=()=>openDeck(x.id,false);const all=bt("Alle Karten","s",row);all.onclick=()=>openDeck(x.id,true);const remove=bt("Löschen","r",row,"trash");remove.onclick=()=>removeArchiveItem("deck",x.id)});
+ const info=el("div","Karteikarten, Bewertungen und Skripte werden nur lokal in diesem Browser gespeichert. Sie werden nicht automatisch zwischen Geräten synchronisiert.","m",a);info.style.margin="14px 0";
+}
+
+/* Mündliche und schriftliche Prüfungssimulation mit Whisper-Eingabe und KI-Feedback */
+async function startExamSimulation(seedTopic){
+ document.querySelectorAll("#ov2").forEach(x=>x.remove());
+ const d=dlg("Matura-Prüfungssimulation"),body=d.body;
+ el("div","Simuliere ein Kolloquium oder eine schriftliche Prüfung mit 3 bis 5 Fragen und individueller Korrektur.","m",body);
+ const subject=el("select",null,"",body);el("option","Fach auswählen","",subject).value="";FACH.forEach(s=>el("option",s,"",subject));
+ const topic=el("input",null,"",body);topic.placeholder="Thema der Prüfung";topic.value=String(seedTopic||((chat.slice().reverse().find(x=>x.role==="user")||{}).show)||((chat.slice().reverse().find(x=>x.role==="user")||{}).content)||"").slice(0,160);
+ const guessedSubject=FACH.find(x=>topic.value.toLowerCase().includes(x.toLowerCase()));if(guessedSubject)subject.value=guessedSubject;else{const related=ev.find(e=>e.subject&&topic.value&&(topic.value.toLowerCase().includes(String(e.title||"").toLowerCase())||String(e.notes||"").toLowerCase().includes(topic.value.toLowerCase())));if(related)subject.value=related.subject;}
+ const format=el("select",null,"",body);[["oral","Mündliches Kolloquium"],["written","Schriftliche Prüfung"]].forEach(x=>{const op=el("option",x[1],"",format);op.value=x[0]});
+ const count=el("select",null,"",body);[3,4,5].forEach(n=>{const op=el("option",n+" Fragen","",count);op.value=String(n)});count.value="5";
+ const start=bt("Simulation vorbereiten","",body,"play"),status=el("div","","m",body);status.style.marginTop="10px";
+ start.onclick=()=>run(start,"Fragen werden erstellt …",async()=>{
+  try{
+   const t=topic.value.trim();if(!t)throw new Error("Bitte gib ein Prüfungsthema ein.");
+   const n=+count.value,kind=format.value,sub=subject.value;if(!sub)throw new Error("Bitte wähle ein Prüfungsfach aus.");
+   const prompt="Erstelle "+n+" anspruchsvolle, realistische Prüfungsfragen für die Südtiroler Matura, Fach "+sub+", Thema "+t+", Format "+(kind==="oral"?"mündliches Kolloquium":"schriftliche Prüfung")+". Niveau: Oberstufe / Maturaklasse. Die Fragen sollen Verständnis, Anwendung, Transfer und präzise Fachsprache prüfen. Progression von Grundlagen zu anspruchsvoller Verknüpfung. Antworte ausschließlich im JSON-Format {\"questions\":[{\"question\":\"vollständige Prüfungsfrage\",\"focus\":\"Kompetenz oder erwarteter Schwerpunkt\"}]}. Keine Lösungen vorwegnehmen. Keine Emojis. Keine Gedankenstriche. "+FMT0;
+   let result;try{result=cardJSON(await groq([{role:"user",content:prompt}],{json:true}))}catch(e){throw new Error("Die Prüfungsfragen konnten nicht gelesen werden: "+emsg(e))}
+   const questions=A(result.questions).filter(x=>x&&String(x.question||"").trim()).slice(0,n).map(x=>({question:clean(x.question),focus:clean(x.focus||"Fachverständnis")}));
+   if(questions.length<3)throw new Error("Die KI hat weniger als drei brauchbare Fragen geliefert.");
+   runExam({topic:t,subject:sub,kind,questions},d);
+  }catch(e){status.className="err";status.textContent=emsg(e)}
+ });
+}
+function runExam(exam,dialogRef){
+ const body=dialogRef.body;let index=0,answers=[],evaluations=[];
+ async function showQuestion(){
+  body.textContent="";const q=exam.questions[index];
+  el("div","FRAGE "+(index+1)+" VON "+exam.questions.length,"flash-kicker",body);
+  const card=el("div","","card exam-question",body);el("b",q.question,"",card);el("div","Prüfungsschwerpunkt: "+q.focus,"m",card).style.marginTop="8px";
+  const ta=el("textarea",null,"",body);ta.rows=6;ta.placeholder=exam.kind==="oral"?"Sprich deine Antwort ein oder tippe sie hier …":"Formuliere deine schriftliche Antwort …";ta.value=answers[index]||"";
+  const controls=el("div","","exam-controls",body),mic=bt("Mikrofon","s mic-btn",controls,"mic");mic.onclick=()=>toggleSpeech(mic,ta);const status=el("div","","speech-status",body);status.id="speech-status";
+  const submit=bt("Antwort bewerten","",body,"check");const progress=el("div",(exam.kind==="oral"?"Mündlich":"Schriftlich")+" · "+exam.subject+" · "+exam.topic,"m",body);progress.style.marginTop="10px";
+  submit.onclick=()=>run(submit,"Antwort wird bewertet …",async()=>{
+   const answer=ta.value.trim();if(!answer)throw new Error("Bitte beantworte zuerst die Prüfungsfrage.");answers[index]=answer;
+   const prompt="Bewerte diese Schülerantwort streng, fair und fachlich präzise wie ein Matura-Prüfer in Südtirol. Fach: "+exam.subject+". Thema: "+exam.topic+". Prüfungsfrage: "+q.question+". Kompetenzschwerpunkt: "+q.focus+". Schülerantwort: "+answer+". Beurteile fachliche Richtigkeit, Vollständigkeit, Fachsprache, Struktur und Transfer. Erfinde keine Erwartungen, die aus der Frage nicht hervorgehen. Gib eine Punktzahl von 1 bis 10. Antworte ausschließlich als JSON: {\"score\":7,\"strengths\":[\"...\"],\"gaps\":[\"...\"],\"modelAnswer\":\"Eine präzise Musterantwort\",\"advice\":\"Ein konkreter Verbesserungsschritt\"}. Keine Emojis. Keine Gedankenstriche. "+FMT0;
+   let v;try{v=cardJSON(await groq([{role:"user",content:prompt}],{json:true}))}catch(e){throw new Error("Die Korrektur war nicht lesbar: "+emsg(e))}
+   v.score=Math.max(1,Math.min(10,Number(v.score)||5));v.strengths=A(v.strengths).map(clean);v.gaps=A(v.gaps).map(clean);v.modelAnswer=clean(v.modelAnswer||"");v.advice=clean(v.advice||"");evaluations[index]=v;
+   body.textContent="";el("div","FEEDBACK ZU FRAGE "+(index+1),"flash-kicker",body);
+   const score=el("div","","card",body);el("div",v.score+" / 10 Punkte","exam-score",score);
+   examFeedbackList(score,"Was stark war",v.strengths,"success");examFeedbackList(score,"Was noch gefehlt hat",v.gaps,"warning");
+   el("h3","Musterformulierung für eine sehr gute Antwort","",body);const model=el("div","","card",body);md(v.modelAnswer,model);
+   const adv=el("div","Verbesserungsschritt: "+v.advice,"kurz",body);adv.style.marginTop="10px";
+   const next=bt(index===exam.questions.length-1?"Gesamtbewertung anzeigen":"Nächste Frage","",body,"arrow-right");next.onclick=()=>{index++;if(index<exam.questions.length)showQuestion();else showSummary()};
+  });
+ }
+ function examFeedbackList(parent,title,items,kind){const wrap=el("div","",parent);el("b",title,"",wrap);if(!items.length)el("p",kind==="success"?"Die wesentlichen Aspekte wurden erfasst.":"Keine wesentliche Lücke erkannt.","m",wrap);else{const ul=el("ul","","",wrap);items.forEach(x=>el("li",x,"",ul))}}
+ function showSummary(){body.textContent="";el("h2","Gesamtbewertung","",body);const avg=evaluations.reduce((s,x)=>s+x.score,0)/evaluations.length;const c=el("div","","card",body);el("div",avg.toFixed(1)+" / 10","exam-score",c);el("div","Bewertete Prüfungsfragen: "+evaluations.length,"m",c);evaluations.forEach((v,i)=>{const x=el("div","","card",body);el("b","Frage "+(i+1)+" · "+v.score+"/10","",x);el("div",exam.questions[i].question,"m",x);el("div",v.advice,"",x)});const close=bt("Schließen","s",body,"x");close.onclick=dialogRef.close}
+ showQuestion();
+}
+
+/* Fokuszeit und lokale Tagesstatistik */
+const FOCUS_KEY="study.focus.v1";
+const focusRead=()=>{const v=J(FOCUS_KEY);return v&&typeof v==="object"?v:{days:{},active:null}};
+function focusWrite(v){LS(FOCUS_KEY,JSON.stringify(v))}
+const focusModes={pomodoro:{label:"Fokus 25 Min.",seconds:25*60,kind:"focus"},break:{label:"Pause 5 Min.",seconds:5*60,kind:"break"},deep:{label:"Deep Work 50 Min.",seconds:50*60,kind:"focus"}};
+function focusClock(sec){sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function focusStreak(days){let d=new Date();const has=t=>Number(days[t]||0)>0;if(!has(today()))d.setDate(d.getDate()-1);let n=0;for(let i=0;i<366;i++){const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!has(key))break;n++;d.setDate(d.getDate()-1)}return n}
+function focusElapsed(a){return Math.max(0,(a.elapsedBase||0)+(a.running&&a.startedAt?(Date.now()-a.startedAt)/1000:0))}
+function focusTick(){
+ const data=focusRead(),a=data.active;if(!a){updateFocusUI(data);return}
+ const elapsed=Math.min(a.durationSec,focusElapsed(a));
+ if(a.kind!=="break"){
+  const delta=Math.max(0,elapsed-(a.accountedSec||0));if(delta>0){data.days=data.days||{};data.days[a.day]=(Number(data.days[a.day])||0)+delta;a.accountedSec=elapsed}
+ }
+ if(elapsed>=a.durationSec){data.lastCompleted={mode:a.mode,subject:a.subject,at:Date.now()};data.active=null;focusWrite(data);updateFocusUI(data);if(tab==="home")render();return}
+ focusWrite(data);updateFocusUI(data);
+}
+function updateFocusUI(data){
+ const node=$("#focus-timer");if(!node)return;const a=data.active,elapsed=a?focusElapsed(a):0,remaining=a?Math.max(0,a.durationSec-elapsed):0;
+ const modeSelect=$("#focus-mode"),defaultDuration=focusModes[modeSelect&&modeSelect.value]||focusModes.pomodoro;node.textContent=a?focusClock(remaining):focusClock(defaultDuration.seconds);
+ const label=$("#focus-state");if(label)label.textContent=a?(a.kind==="break"?"Pause läuft":a.running?"Fokus läuft · "+(a.subject||"Fach wählen"):"Pausiert"):(data.lastCompleted?"Letzter Zeitblock abgeschlossen":"Bereit für eine Lerneinheit");
+ const mins=Math.floor((Number((data.days||{})[today()])||0)/60),m=$("#focus-minutes");if(m)m.textContent=mins+" Min.";
+ const streak=$("#focus-streak");if(streak)streak.textContent=focusStreak(data.days||{})+" Tage";
+ const ringNode=$("#focus-progress");if(ringNode){const c=2*Math.PI*47,p=a?Math.min(1,elapsed/a.durationSec):0;ringNode.style.strokeDasharray=c.toFixed(1);ringNode.style.strokeDashoffset=(c*(1-p)).toFixed(1)}
+ const button=$("#focus-toggle");if(button)button.textContent=a&&a.running?"Pause":a?"Fortsetzen":"Start";
+ const mode=$("#focus-mode");if(mode)mode.disabled=!!a;const subject=$("#focus-subject");if(subject)subject.disabled=!!a;
+}
+function focusAction(mode,subject){
+ const data=focusRead();let a=data.active;
+ if(a){if(a.running){focusTick();const d=focusRead(),x=d.active;if(x){x.elapsedBase=focusElapsed(x);x.startedAt=null;x.running=false;focusWrite(d)}}else{a.startedAt=Date.now();a.running=true;focusWrite(data)}}
+ else{const cfg=focusModes[mode]||focusModes.pomodoro;data.active={mode,kind:cfg.kind,subject:subject||"",day:today(),durationSec:cfg.seconds,elapsedBase:0,accountedSec:0,startedAt:Date.now(),running:true};focusWrite(data)}
+ focusTick();if(tab==="home")render();
+}
+function focusStop(){const d=focusRead();if(d.active){const mode=d.active.mode,subject=d.active.subject;focusTick();const x=focusRead();if(x.active){x.lastCompleted={mode,subject,at:Date.now(),stopped:true};x.active=null;focusWrite(x)}}if(tab==="home")render()}
+function renderFocusWidget(parent){
+ const data=focusRead(),active=data.active,c=el("div","","card focus-widget",parent);c.id="focus-widget";c.style.marginTop="16px";
+ const top=el("div","","focus-top",c);const t=el("div","","",top);el("div","FOKUS & LERNZEIT","focus-kicker",t);el("b","Deine Lernroutine","",t);
+ const stats=el("div","","focus-stats",top);const s1=el("div","","",stats);el("div","Heute gelernt","m",s1);el("b",Math.floor((Number((data.days||{})[today()])||0)/60)+" Min.","focus-stat-value",s1);const s2=el("div","","",stats);el("div","Tages-Streak","m",s2);el("b",focusStreak(data.days||{})+" Tage","focus-stat-value",s2);
+ const center=el("div","","focus-center",c),ring=el("div","","focus-ring",center);ring.innerHTML='<svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="47" fill="none" stroke="var(--card-sub-bg)" stroke-width="8"/><circle id="focus-progress" cx="56" cy="56" r="47" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round" transform="rotate(-90 56 56)"/></svg>';
+ const time=el("div","","focus-time",ring);time.id="focus-timer";
+ const controls=el("div","","focus-options",center),mode=el("select",null,"",controls);mode.id="focus-mode";Object.keys(focusModes).forEach(k=>{const op=el("option",focusModes[k].label,"",mode);op.value=k});mode.value=active&&active.mode||"pomodoro";
+ const subj=el("select",null,"",controls);subj.id="focus-subject";el("option","Fach auswählen","",subj).value="";FACH.forEach(x=>{const o=el("option",x,"",subj);o.value=x});subj.value=active&&active.subject||"";
+ const btns=el("div","","focus-buttons",c),toggle=bt(active?(active.running?"Pause":"Fortsetzen"):"Start","",btns,"play");toggle.id="focus-toggle";toggle.onclick=()=>focusAction(mode.value,subj.value);const stop=bt("Beenden","s",btns,"square");stop.onclick=focusStop;
+ const state=el("div","","m",c);state.id="focus-state";state.style.marginTop="8px";
+ updateFocusUI(data);
+}
+function renderHomeLibrary(parent){
+ const data=archiveRead();if(!data.scripts.length&&!data.decks.length)return;
+ const c=el("div","","card home-library",parent);const top=el("div","","dh",c);el("b","Zuletzt in deiner Bibliothek","",top);const all=bt("Alle anzeigen","s",top,"book");all.onclick=()=>{tab="library";render();scrollTo(0,0)};
+ data.scripts.slice(-2).reverse().forEach(x=>{const r=el("div","","archive-row",c);el("b",x.title,"",r);const b=bt("Öffnen","s",r);b.onclick=()=>openArchivedScript(x.id)});
+ data.decks.slice(-2).reverse().forEach(x=>{const r=el("div","","archive-row",c);el("b",x.title,"",r);const b=bt("Lernen","s",r);b.onclick=()=>openDeck(x.id,false)});
+}
+if(!window.__studyFocusTimer){window.__studyFocusTimer=setInterval(focusTick,1000)}
+
+/* Integration hooks: additive wrappers around existing screens and PDF generator */
+const _vHomeBase=vHome;vHome=function(a){_vHomeBase(a);renderFocusWidget(a);renderHomeLibrary(a)};
+const _vChatBase=vChat;vChat=function(a){_vChatBase(a);const q=$("#cb .qa");if(q){const x=bt("Prüfungssimulation starten","",q,"timer"),recent=chat.slice().reverse().find(m=>m.role==="user"),seed=recent?String(recent.show||recent.content||"").slice(0,160):"";x.onclick=()=>startExamSimulation(seed)}};
+const _bubbleBase=bubble;bubble=function(m,p,index){const b=_bubbleBase(m,p,index);if(m.role==="assistant"&&m.content&&!(busy==="chat"&&index===chat.length-1)){
+ const actions=b.querySelector(".chat-actions")||el("div","","chat-actions",b),user=chat.slice(0,index).reverse().find(x=>x.role==="user"),topic=String((user&&(user.show||user.content))||"Lernthema").slice(0,180),subject=FACH.find(f=>topic.toLowerCase().includes(f.toLowerCase()))||"";
+ const cards=bt("Karteikarten generieren","s",actions,"layers");cards.onclick=()=>run(cards,"Karten werden erstellt …",async()=>{try{await generateFlashcards(topic,subject,m.content)}catch(e){note(e.message)}});
+ }return b};
+const _blattHtmlBase=blattHtml;let lastScriptItem=null,activeBlattRequest=null;
+blattHtml=function(d,im,subj,bar,ownNotes){const html=_blattHtmlBase(d,im,subj,bar,ownNotes);if(bar){const source=blattText(d);lastScriptItem={title:d.titel||"Lernblatt",subject:subj||"",source,html,request:activeBlattRequest};try{archiveScript(lastScriptItem)}catch(e){console.warn("Lernblatt konnte nicht archiviert werden:",e)}}return html};
+const _blattBase=blatt;blatt=function(o){activeBlattRequest=o||{};_blattBase(o);const panel=$("#sh2");if(panel){const b=bt("Karteikarten zu diesem Lernblatt generieren","s",panel,"layers");b.style.marginTop="10px";b.onclick=()=>{const fields=panel.querySelectorAll("input"),topic=fields[0]&&fields[0].value||o.topic||"",subject=fields[1]&&fields[1].value||o.subject||"",source=lastScriptItem&&lastScriptItem.request===activeBlattRequest?lastScriptItem.source:(o.context||o.notes||topic);run(b,"Karten werden erstellt …",async()=>{try{await generateFlashcards(topic,subject,source)}catch(e){el("div",e.message,"err",panel)}})}}};
+
 function render(){
  ttsStop();if(tab!=="chat"&&speechRecorder&&speechRecorder.state==="recording")speechRecorder.stop();
  document.querySelectorAll("#ov").forEach(x=>x.remove());
  const a=$("#app"),n=$("#nav");a.textContent="";n.textContent="";a.className=an?"an":"";an=false;
  if(!S){n.hidden=true;login(a);mountThemeHeader(a);return}
  n.hidden=false;
- [["home","home","Start"],["list","calendar","Termine"],["chat","chat","Coach"],["med","timer","MedAT"],["imp","down","Import"],["set","set","Mehr"]].forEach(x=>{const b=el("button",null,x[0]===tab?"on":"",n);b.append(ic(x[1],22));el("small",x[2],"",b);b.onclick=()=>{if(tab!==x[0]){tab=x[0];msg="";an=true;render();scrollTo(0,0)}}});
- ({home:vHome,list:vList,chat:vChat,med:vMed,imp:vImp,set:vSet})[tab](a);
+ [["home","home","Start"],["list","calendar","Termine"],["chat","chat","Coach"],["med","timer","MedAT"],["library","book","Bibliothek"],["imp","down","Import"],["set","set","Mehr"]].forEach(x=>{const b=el("button",null,x[0]===tab?"on":"",n);b.append(ic(x[1],22));el("small",x[2],"",b);b.onclick=()=>{if(tab!==x[0]){tab=x[0];msg="";an=true;render();scrollTo(0,0)}}});
+ ({home:vHome,list:vList,chat:vChat,med:vMed,library:vLibrary,imp:vImp,set:vSet})[tab](a);
  mountThemeHeader(a);
  if(open)sheet(open)}
 render();if(S)load(true);
