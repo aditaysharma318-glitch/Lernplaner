@@ -15,7 +15,7 @@
 body{color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 96px);max-width:1000px;margin:auto;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 h1{font-size:28px;letter-spacing:-.02em;margin:8px 0 4px;font-weight:700}h2{font-size:12.5px;color:var(--mu);margin:24px 0 10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em}
 .ic{display:inline-flex;vertical-align:middle}.ic svg{display:block}
-.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px;transition:transform .15s,border-color .2s;position:relative;overflow:hidden}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px;transition:transform .15s,opacity .2s;position:relative;overflow:hidden}
 .tap{cursor:pointer}.tap:hover{border-color:#3a3a44;transform:translateY(-1px)}.tap:active{transform:scale(.985)}
 .card.p{opacity:.5}.bar{position:absolute;left:0;top:0;bottom:0;width:4px}
 .d{float:right;font-weight:700;font-size:14px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -32,7 +32,7 @@ button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 16p
 button:hover{filter:brightness(1.12)}button:active{transform:scale(.96)}button:disabled{opacity:.55;pointer-events:none}
 button.s{background:#1a1a20;border:1px solid var(--bd);color:var(--fg)}button.r{background:transparent;border:1px solid var(--bd);color:var(--rd)}
 .pills{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
-.pills button{flex:none;margin:0;min-height:38px;padding:7px 14px;font-weight:500;font-size:14px;background:#14141a;border:1px solid var(--bd);color:var(--mu)}.pills button.on{background:#1f1f3a;border-color:var(--ac);color:#c7d2fe}
+.pills button{flex:none;margin:0;min-height:46px;padding:7px 14px;font-weight:500;font-size:14px;background:#14141a;border:1px solid var(--bd);color:var(--mu)}.pills button.on{background:#1f1f3a;border-color:var(--ac);color:#c7d2fe}
 .row{display:flex;gap:8px}.row>*{margin-bottom:10px}.row select{flex:0 0 42%}
 .pg{height:6px;background:#1c1c24;border-radius:9px;overflow:hidden;margin:6px 0}.pg i{display:block;height:100%;background:var(--g);transition:width .35s cubic-bezier(.2,.8,.2,1)}
 .st{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--bd);cursor:pointer;transition:opacity .2s}.st:first-of-type{border-top:0}
@@ -49,27 +49,27 @@ button.s{background:#1a1a20;border:1px solid var(--bd);color:var(--fg)}button.r{
 .seg{display:flex;background:#0a0a0c;border:1px solid var(--bd);border-radius:12px;padding:3px;margin-bottom:14px}.seg button{flex:1;margin:0;background:none;color:var(--mu)}.seg button.on{background:#1f1f27;color:#fff}
 .lg{display:flex;flex-direction:column;justify-content:center;min-height:80vh;max-width:420px;margin:auto}.logo{width:64px;height:64px;border-radius:18px;background:var(--g);display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 10px 40px rgba(99,102,241,.4);color:#fff}
 .msgs{display:flex;flex-direction:column;gap:10px;padding-bottom:150px}
-.b{max-width:90%;padding:10px 14px;border-radius:18px;word-wrap:break-word;animation:up .25s both}.b.u{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}.b.a{align-self:flex-start;background:var(--cd);border:1px solid var(--bd);border-bottom-left-radius:6px}
-.b p{margin:0 0 8px}.b p:last-child,.b ul:last-child,.b ol:last-child{margin-bottom:0}.b ul,.b ol{margin:0 0 8px;padding-left:22px}.b li{margin:2px 0}
-.mh{font-weight:700;font-size:17px;margin:10px 0 4px;letter-spacing:-.01em}.mh:first-child{margin-top:0}
+.b{max-width:90%;padding:10px 14px;border-radius:18px;word-wrap:break-word;animation:up .25s both}.b.u{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}.b.a{align-self:stretch;width:100%;max-width:100%;background:#141418;border:1px solid #26262E;border-radius:16px;padding:20px;color:var(--fg)}
+.b p{margin:0 0 12px}.b p:last-child,.b ul:last-child,.b ol:last-child{margin-bottom:0}.b ul,.b ol{margin:8px 0 12px;padding-left:22px}.b.a ul li,.b.a ol li{background:#1B1B21;border:1px solid #292932;border-radius:9px;padding:8px 11px;margin:6px 0}.b.a ol li::marker{font-weight:700;color:#a5b4fc}.b li{margin:2px 0}
+.mh{display:block;font-weight:750;font-size:19px;line-height:1.3;margin:18px 0 10px;padding-bottom:8px;border-bottom:1px solid #34343d;letter-spacing:-.01em;color:#f5f5f7}.mh:first-child{margin-top:0}.mh3{font-size:16.5px;border:0;padding:0;margin:14px 0 7px;color:#d9dcff}.section-rule{height:1px;border:0;background:#303039;margin:18px 0}.b.a .bx{background:#202038;border:1px solid #38385a;border-left:4px solid #9297ff;border-radius:9px;padding:12px 14px;margin:12px 0;color:#ededff}.b.a code{color:#d8dcff}
 .bx{border-left:3px solid var(--ac);background:#15152a;border-radius:4px 12px 12px 4px;padding:8px 12px;margin:8px 0}
 .b code{background:#1c1c26;padding:1px 6px;border-radius:6px;font:13.5px ui-monospace,Menlo,monospace}.b pre.code{background:#0a0a0e;border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto;margin:8px 0;font:13px ui-monospace,Menlo,monospace;white-space:pre}
 #cb{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 62px);padding:8px 12px 10px;max-width:1000px;margin:auto;background:linear-gradient(transparent,#000 35%);z-index:3}
 .qa{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.qa::-webkit-scrollbar{display:none}
-.qa button{flex:none;margin:0;min-height:40px;padding:8px 14px;font-size:14px;font-weight:500;background:#14141a;border:1px solid var(--bd);color:#c7d2fe}
-.ir{display:flex;gap:8px;align-items:flex-end}#cb textarea{margin:0;resize:none;max-height:120px;border-radius:22px;padding:11px 16px}#cb .ir button{margin:0;border-radius:50%;width:46px;height:46px;padding:0;flex:none}
+.qa button{flex:none;margin:0;min-height:46px;padding:8px 14px;font-size:14px;font-weight:500;background:#14141a;border:1px solid var(--bd);color:#c7d2fe}
+.ir{display:flex;gap:8px;align-items:flex-end}#cb textarea{margin:0;resize:none;max-height:120px;border-radius:22px;padding:11px 16px}#cb .ir button{margin:0;border-radius:50%;width:46px;height:46px;padding:0;flex:none}.mic-btn{background:#19191f;border:1px solid #373740;color:#e6e6ec}.mic-btn.recording{background:#351315;border-color:#ef4444;color:#ff6b6b;animation:micPulse 1.25s ease-in-out infinite}.speech-status{font-size:12px;color:#a1a1aa;padding:5px 8px 0;min-height:18px}.speech-status.err{color:#ff8585}.speech-status.ok{color:#86efac}
 .off{display:none;position:fixed;top:0;left:0;right:0;background:#3a1a1a;color:#ffb4b4;text-align:center;font-size:13px;padding:calc(env(safe-area-inset-top) + 4px) 8px 6px;z-index:9}
 @media(min-width:860px){.grid{grid-template-columns:5fr 6fr}#ov,#ov2{align-items:center;justify-content:center}#sh,#sh2{border-radius:22px;max-height:86vh}body{padding-top:28px}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes fi{from{opacity:0}to{opacity:1}}@keyframes su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-#ov2{z-index:8}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.dh b{font-size:18px}.dh button{margin:0;width:42px;min-height:42px;padding:0}
+#ov2{z-index:8}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.dh b{font-size:18px}.dh button{margin:0;width:46px;min-height:46px;padding:0}
 .stk{position:sticky;top:env(safe-area-inset-top);background:#000;z-index:3;padding:8px 0;margin-bottom:4px}
-.qn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.qn button{margin:0;min-width:42px;min-height:42px;padding:0;font-size:14px;font-weight:600;background:#14141a;border:1px solid var(--bd);color:var(--mu)}.qn button.dn2{border-color:var(--ac);color:#c7d2fe;background:#1a1a30}.qn button.cur{background:var(--g);color:#fff;border-color:transparent}
+.qn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.qn button{margin:0;min-width:46px;min-height:46px;padding:0;font-size:14px;font-weight:600;background:#14141a;border:1px solid var(--bd);color:var(--mu)}.qn button.dn2{border-color:var(--ac);color:#c7d2fe;background:#1a1a30}.qn button.cur{background:var(--g);color:#fff;border-color:transparent}
 .opt{width:100%;justify-content:flex-start;text-align:left;margin:0 0 8px;font-weight:500}.opt.on{border-color:var(--ac);background:#1f1f3a}.opt.good{border-color:#22c55e;background:#10261a}.opt.bad{border-color:#f43f5e;background:#2a1218}
 .big2{font-size:26px;letter-spacing:.14em;font-weight:700;text-align:center;margin:14px 0;word-break:break-word}.pr{white-space:pre-line;font-weight:600;margin:10px 0 14px;padding:10px 12px;background:#0a0a0c;border-radius:12px;border:1px solid var(--bd)}.tm{font-variant-numeric:tabular-nums;color:#a5b4fc}
 .fr{width:100%;height:60vh;border:1px solid var(--bd);border-radius:12px;background:#fff;margin:10px 0}.btn{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:11px 16px;min-height:46px}
 .tg{display:flex;gap:12px;align-items:center;margin:2px 0 12px}.tg input{width:24px;height:24px;min-height:0;margin:0;flex:none;padding:0;accent-color:#6366f1}
-@keyframes glow{0%,100%{opacity:.3;transform:translateX(-50%) scale(.9)}50%{opacity:.65;transform:translateX(-50%) scale(1.08)}}
+@keyframes glow{0%,100%{opacity:.3;transform:translateX(-50%) scale(.9)}50%{opacity:.65;transform:translateX(-50%) scale(1.08)}}@keyframes micPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.68;transform:scale(1.06)}}
 .rg{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none}.rg svg{display:block}.rt{fill:none;stroke:#1c1c24;stroke-width:5}.rp{fill:none;stroke:var(--rc,#818cf8);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}.rl{position:absolute;font-weight:700;letter-spacing:-.01em}
 .rrow{display:flex;align-items:center;gap:14px;margin:4px 0 8px}.rrow .n{font-size:24px;font-weight:700}
 .rgs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 8px;margin-top:12px}.rc{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
@@ -84,11 +84,14 @@ const FACH=["Deutsch","Italienisch","Englisch","Mathe","Physik","Naturwissenscha
 const ART=["Schularbeit","Test","Mündliche Prüfung","Präsentation","Hausaufgabe"];
 const COL={"Schularbeit":"#f43f5e","Test":"#f59e0b","Mündliche Prüfung":"#a855f7","Präsentation":"#06b6d4","Hausaufgabe":"#22c55e"};
 const HINT={"Schularbeit":"Wiederholungsintervalle, Übungsaufgaben unter Zeitdruck, Fehleranalyse, am Vortag nur leichte Wiederholung","Test":"Wiederholungsintervalle, Übungsaufgaben, Fehleranalyse","Mündliche Prüfung":"Themen laut in eigenen Worten erklären, Fragenkatalog, Probefragen","Präsentation":"Struktur und Folien, laut üben mit Stoppuhr, mögliche Publikumsfragen","Hausaufgabe":"Aufgabe in Teile teilen, Zwischenfrist setzen"};
-const FMT0="STRIKTE FORMAT-REGEL: Verwende unter keinen Umständen Emojis (keine Gesichter, keine Symbole, keine Häkchen-Icons). Verwende außerdem keine Gedankenstriche (-- oder —) als Aufzählungs- oder Trennzeichen. Schreibe durchgehend seriös, klar, akademisch-verständlich wie in einem hochwertigen Lehrbuch. Nutze saubere Überschriften, fettgedruckte Schlüsselbegriffe und nummerierte Listen.";
+const FMT0="STRIKTE FORMAT-REGEL: Verwende unter keinen Umständen Emojis (keine Gesichter, keine Symbole, keine Häkchen). Verwende außerdem keine Gedankenstriche (-- oder —) als Aufzählungs- oder Trennzeichen. Schreibe durchgehend seriös, klar und strukturiert wie in einem gedruckten Lehrbuch. Verwende klare Überschriften, nummerierte Listen und vollständige Sätze.";
 const FMT=FMT0;
+const GROQ_DEFAULT="openai/gpt-oss-120b";
+function currentGroqModel(){const v=LS("qm");if(!v||v==="llama-3.3-70b-versatile"){LS("qm",GROQ_DEFAULT);return GROQ_DEFAULT}return v;}
 const clean=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,"").replace(/\s*(—|--+)\s*/g,", ");
 const P={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5Z"/>',down:'<path d="M12 3v12M7 10.5l5 5 5-5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>',set:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',cap:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>',spark:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="M19 15v4M17 17h4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',out:'<path d="M9 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H9M15 8l4 4-4 4M19 12H9"/>'};
 Object.assign(P,{timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20"/>',cube:'<path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7L12 2.5Z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/>',play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5v-7Z"/>',vol:'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'});
+P.mic='<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/>';
 const ic=(n,s)=>{const x=document.createElement("span");x.className="ic";x.innerHTML='<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';return x};
 const $=s=>document.querySelector(s);
 const el=(t,x,c,p)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.append(e);return e};
@@ -152,15 +155,18 @@ function inl(s,p){const re=/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)/g;let i=0,m;
  while((m=re.exec(s))){if(m.index>i)p.append(s.slice(i,m.index));const t=m[0];
   if(t[0]==="`")el("code",t.slice(1,-1),"",p);else if(t.indexOf("**")===0)el("b",t.slice(2,-2),"",p);else el("i",t.slice(1,-1),"",p);i=re.lastIndex}
  if(i<s.length)p.append(s.slice(i))}
-function md(t,p){p.textContent="";let list=null,code=null,box=null,m;
- for(const raw of String(t).split("\n")){const l=raw.trimEnd();
+function md(t,p){p.textContent="";let list=null,code=null,box=null,m,seenContent=false;
+ const source=String(t).replace(/\r\n?/g,"\n").split("\n"),normalized=[];let fence=false;
+ source.forEach(line=>{if(/^\s*```/.test(line)){fence=!fence;normalized.push(line);return}if(!fence){line=line.replace(/([^#\n])\s*(#{2,4})\s*(?=\S)/g,"$1\n$2 ").replace(/^(\s*#{1,4})\s*(?=\S)/,"$1 ")}normalized.push(line)});
+ for(const raw of normalized){const l=raw.trimEnd();
   if(l.trim().indexOf("```")===0){code=code?null:el("pre","","code",p);list=box=null;continue}
   if(code){code.textContent+=(code.textContent?"\n":"")+l;continue}
-  if((m=l.match(/^\s*#{1,4}\s+(.*)/))){list=box=null;inl(m[1],el("div","","mh",p));continue}
-  if((m=l.match(/^\s*[-*•]\s+(.*)/))){box=null;if(!list||list.tagName!=="UL")list=el("ul","","",p);inl(m[1],el("li","","",list));continue}
-  if((m=l.match(/^\s*(\d+)[.)]\s+(.*)/))){box=null;if(!list||list.tagName!=="OL"){list=el("ol","","",p);list.start=+m[1]}inl(m[2],el("li","","",list));continue}
-  if((m=l.match(/^>\s?(.*)/))){list=null;if(!box)box=el("div","","bx",p);inl(m[1],el("div","","",box));continue}
-  list=box=null;if(l.trim())inl(l,el("p","","",p))}}
+  if((m=l.match(/^\s*(#{1,4})\s+(.*)/))){list=box=null;if(seenContent)el("hr","","section-rule",p);const level=m[1].length;inl(m[2],el(level<=2?"h2":"h3","","mh mh"+level,p));seenContent=true;continue}
+  if((m=l.match(/^\s*[-*•]\s+(.*)/))){box=null;if(!list||list.tagName!=="UL")list=el("ul","","",p);inl(m[1],el("li","","",list));seenContent=true;continue}
+  if((m=l.match(/^\s*(\d+)[.)]\s+(.*)/))){box=null;if(!list||list.tagName!=="OL"){list=el("ol","","",p);list.start=+m[1]}inl(m[2],el("li","","",list));seenContent=true;continue}
+  if((m=l.match(/^>\s?(.*)/))){list=null;if(!box)box=el("div","","bx",p);inl(m[1],el("div","","",box));seenContent=true;continue}
+  if(/^\s*[-_]{3,}\s*$/.test(l)){list=box=null;el("hr","","section-rule",p);seenContent=true;continue}
+  list=box=null;if(l.trim()){inl(l,el("p","","",p));seenContent=true}}}
 
 /* ---------- Supabase (Sitzung bleibt gespeichert, Token erneuert sich automatisch) ---------- */
 let refP=null;
@@ -192,9 +198,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=$("#ov2");i
 
 /* ---------- Groq (Streaming) ---------- */
 async function groq(msgs,o={}){
- off();const k=LS("qk"),m=LS("qm")||"llama-3.3-70b-versatile";
+ off();const k=LS("qk"),m=currentGroqModel();
  if(!k)throw new Error("Trage zuerst deinen Groq-Key unter Mehr ein.");
- const body={model:m,messages:msgs,temperature:o.json?0.1:0.6};if(o.json)body.response_format={type:"json_object"};if(o.stream)body.stream=true;
+ const safeMsgs=Array.isArray(msgs)?msgs.slice():[];const sys=safeMsgs.findIndex(x=>x&&x.role==="system");if(sys>=0){if(!String(safeMsgs[sys].content||"").includes(FMT0))safeMsgs[sys]={...safeMsgs[sys],content:String(safeMsgs[sys].content||"")+"\n\n"+FMT0}}else safeMsgs.unshift({role:"system",content:FMT0});
+ const body={model:m,messages:safeMsgs,temperature:o.json?0.1:0.6};if(o.json)body.response_format={type:"json_object"};if(o.stream)body.stream=true;
  let r;try{r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+k},body:JSON.stringify(body)})}catch(e){throw new Error("Keine Verbindung zu Groq.")}
  if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw new Error(r.status===401?"Der Groq-Key ist ungültig. Prüfe ihn unter Mehr.":r.status===429?"Groq-Limit erreicht. Warte kurz und versuche es nochmal.":(j.error&&j.error.message)||("Groq-Fehler "+r.status))}
  const cl=o.raw?noEmoji:clean;
@@ -288,6 +295,38 @@ function vImp(a){
   o2.onclick=()=>run(o2,"Speichert …",async()=>{try{const r=await api("/rest/v1/events",{m:"POST",h:{Prefer:"return=representation"},b:pre.list});ev=ev.concat(r);sortEv();saveEv();pre=null;tab="list";msg="";an=true}catch(e){msg=e.message}render()})}
  if(msg)el("div",msg,"err",a)}
 
+let speechRecorder=null,speechStream=null,speechParts=[],speechButton=null;
+function speechState(text,kind){const n=$("#speech-status");if(n){n.className="speech-status"+(kind?" "+kind:"");n.textContent=text||""}}
+function releaseSpeech(){if(speechStream){speechStream.getTracks().forEach(t=>t.stop());speechStream=null}if(speechButton&&speechButton.isConnected){speechButton.classList.remove("recording");speechButton.disabled=false;speechButton.setAttribute("aria-label","Spracheingabe starten");speechButton.title="Spracheingabe starten"}speechRecorder=null;speechButton=null}
+async function transcribeAudio(blob,recorder,button,target){
+ try{
+  const key=LS("qk");if(!key)throw new Error("Trage zuerst deinen Groq-Key unter Mehr ein.");
+  if(!blob||!blob.size)throw new Error("Die Aufnahme enthält keine Audiodaten. Versuche es erneut.");
+  if(blob.size>100*1024*1024)throw new Error("Die Aufnahme ist größer als das Groq-Limit von 100 MB. Bitte nimm kürzere Abschnitte auf.");
+  const mime=blob.type||recorder.mimeType||"audio/webm",ext=/mp4|m4a/i.test(mime)?"m4a":/ogg/i.test(mime)?"ogg":"webm";
+  const fd=new FormData();fd.append("file",blob,"coach-audio."+ext);fd.append("model","whisper-large-v3-turbo");fd.append("response_format","json");
+  speechState("Audio wird mit Whisper transkribiert …");
+  const r=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:fd});
+  const raw=await r.text();let j={};try{j=raw?JSON.parse(raw):{}}catch(e){}
+  if(!r.ok)throw new Error(r.status===401?"Der Groq-Key ist ungültig.":r.status===413?"Die Audiodatei ist zu groß.":r.status===429?"Das Groq-Limit ist erreicht. Bitte versuche es später erneut.":(j.error&&j.error.message)||("Whisper-Fehler "+r.status));
+  const text=String(j.text||"").trim();if(!text)throw new Error("Whisper hat keinen verständlichen Text erkannt.");
+  if(target&&target.isConnected){const prefix=target.value.trim();target.value=(prefix?prefix+"\n":"")+text;target.style.height="auto";target.style.height=Math.min(target.scrollHeight,120)+"px";target.focus()}
+  speechState("Transkription eingefügt. Prüfe den Text und sende ihn bei Bedarf ab.","ok");
+ }catch(e){speechState(e.message||"Die Transkription ist fehlgeschlagen.","err")}
+ finally{releaseSpeech()}}
+async function toggleSpeech(button,target){
+ if(speechRecorder&&speechRecorder.state==="recording"){button.disabled=true;speechState("Aufnahme wird beendet …");speechRecorder.stop();return}
+ try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)throw new Error("Dieser Browser unterstützt keine Audioaufnahme. Bitte öffne die App in Safari oder einem aktuellen Desktop-Browser.");
+  speechState("Mikrofon wird angefragt …");speechStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const types=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"];
+  const type=types.find(x=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x));
+  const rec=new MediaRecorder(speechStream,type?{mimeType:type}:undefined);speechRecorder=rec;speechButton=button;speechParts=[];
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)speechParts.push(e.data)};
+  rec.onerror=()=>{speechState("Die Audioaufnahme ist fehlgeschlagen.","err");releaseSpeech()};
+  rec.onstop=()=>{const blob=new Blob(speechParts,{type:rec.mimeType||type||"audio/webm"});speechParts=[];if(speechStream){speechStream.getTracks().forEach(t=>t.stop());speechStream=null}transcribeAudio(blob,rec,button,target)};
+  rec.start(1000);button.classList.add("recording");button.setAttribute("aria-label","Aufnahme stoppen");button.title="Aufnahme stoppen";speechState("Aufnahme läuft. Tippe erneut auf das Mikrofon, um zu stoppen.");
+ }catch(e){if(speechStream){speechStream.getTracks().forEach(t=>t.stop());speechStream=null}releaseSpeech();speechState(e.message||"Mikrofonzugriff nicht möglich.","err")}}
 function bubble(m,p){const b=el("div","","b "+(m.role==="user"?"u":"a"),p);if(m.role==="user")b.textContent=m.show||m.content;else md(m.content,b);return b}
 function vChat(a){
  el("h1","KI-Coach","",a);el("div","Kennt deine Termine, Fächer und Prüfungsarten.","m",a);
@@ -298,12 +337,14 @@ function vChat(a){
  if(chat.length&&busy!=="chat"){const cl=bt("Chat leeren","s",w,"trash");cl.style.alignSelf="flex-start";cl.onclick=()=>{chat=[];LS("chat",null);render()}}
  const cb=el("div","","",a);cb.id="cb";const qa=el("div","","qa",cb),ir=el("div","","ir",cb);
  const ta=el("textarea",null,"",ir);ta.rows=1;ta.placeholder="Frag deinen Coach …";
+ const mic=bt("","s mic-btn",ir,"mic");mic.setAttribute("aria-label","Spracheingabe starten");mic.title="Spracheingabe starten";mic.onclick=()=>toggleSpeech(mic,ta);
  const go=bt("","",ir,"up");go.disabled=busy==="chat";go.setAttribute("aria-label","Senden");
  [["Wochenplan erstellen","calendar","Erstelle mir einen konkreten Wochenplan für die nächsten 7 Tage anhand meiner Termine, mit Zeitaufwand pro Tag."],["Prüfungsfragen abfragen","check","Frag mich zu meiner nächsten Prüfung ab. Stelle mir eine Frage nach der anderen, warte auf meine Antwort und korrigiere sie."],["Thema einfach erklären","spark",""],["Visuelles Lernblatt / PDF","book","@b"]].forEach(x=>{const b=bt(x[0],"",qa,x[1]);
   b.onclick=()=>{if(x[2]==="@b")blatt({topic:ta.value.trim()||((chat.filter(m=>m.role==="user").pop()||{}).show||"").slice(0,120),subject:""});else if(x[2])send(x[2]);else{ta.value="Erkläre mir einfach: ";ta.focus()}}});
  ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,120)+"px"};
  const doSend=()=>{const v=ta.value.trim();if(v&&busy!=="chat"){ta.value="";send(v)}};go.onclick=doSend;
- ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();doSend()}};
+ ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doSend()}};
+ const ss=el("div","","speech-status",cb);ss.id="speech-status";
  setTimeout(kb,30)}
 async function send(text,show){
  if(busy==="chat")return;tab="chat";open=null;msg="";chat.push({role:"user",content:text,show:show});chat.push({role:"assistant",content:""});busy="chat";render();
@@ -317,19 +358,19 @@ async function send(text,show){
 
 function vSet(a){
  el("h1","Einstellungen","",a);
- const c=el("div","","card",a);c.style.marginTop="12px";el("b","Groq (kostenlose KI)","",c);
- const h=el("div","Den kostenlosen Key (gsk_…) holst du auf console.groq.com/keys. Er wird nur auf diesem Gerät gespeichert, trage ihn auf jedem Gerät einmal ein.","m",c);h.style.margin="4px 0 10px";
+ const c=el("div","","card",a);c.style.marginTop="12px";el("b","Groq KI-Modell","",c);
+ const h=el("div","Deinen API-Key (gsk_…) erhältst du auf console.groq.com/keys. Er wird nur in diesem Browser gespeichert. Die API-Nutzung von GPT-OSS und Whisper richtet sich nach den aktuellen Groq-Tarifen und kann kostenpflichtig sein.","m",c);h.style.margin="4px 0 10px";
  const k=el("input",null,"",c);k.type="password";k.placeholder="gsk_…";k.value=LS("qk")||"";k.autocomplete="off";
- const m=el("input",null,"",c);m.placeholder="Modell";m.value=LS("qm")||"llama-3.3-70b-versatile";
+ const m=el("input",null,"",c);m.placeholder="Modell";m.value=currentGroqModel();
  const pl0=el("div","Bildmodell für Lernblätter (Puter)","m",c);pl0.style.margin="2px 0 6px";
- const pm=el("select",null,"",c);[["google/gemini-2.5-flash-image","Sparsam: gemini-2.5-flash-image (Standard)"],["google/gemini-nano-banana-3","Maximale Qualität: gemini-nano-banana-3"]].forEach(x=>{el("option",x[1],"",pm).value=x[0]});
+ const pm=el("select",null,"",c);[["google/gemini-2.5-flash-image","Sparsam: gemini-2.5-flash-image (Standard)"],["replicate:google/nano-banana-3","Premium: Nano Banana 3"]].forEach(x=>{el("option",x[1],"",pm).value=x[0]});
  pm.value=LS("pm")||"google/gemini-2.5-flash-image";if(!pm.value)pm.value="google/gemini-2.5-flash-image";
  const st=el("div","","m",c);
  const sv=bt("Speichern","",c,"check"),ts=bt("Testen","s",c);
- const save=()=>{LS("qk",k.value.trim());LS("qm",m.value.trim()||"llama-3.3-70b-versatile");LS("pm",pm.value||"google/gemini-2.5-flash-image")};
+ const save=()=>{LS("qk",k.value.trim());LS("qm",m.value.trim()||GROQ_DEFAULT);LS("pm",pm.value||"google/gemini-2.5-flash-image")};
  sv.onclick=()=>{save();st.className="ok";st.textContent="Gespeichert."};
  ts.onclick=()=>run(ts,"Teste …",async()=>{save();try{await groq([{role:"user",content:"Antworte nur mit: OK"}]);st.className="ok";st.textContent="Verbindung funktioniert."}catch(e){st.className="err";st.textContent=e.message}});
- const pn=el("div","Illustrationen für Lernblätter laufen über Puter (js.puter.com). Beim ersten Mal öffnet sich eine Anmeldung bei Puter, die Kosten laufen über dein Puter-Konto. Das sparsame Modell hält dein Guthaben am längsten, das andere liefert die beste Qualität. Pro Lernblatt entstehen höchstens zwei Bilder.","m",a);pn.style.margin="0 0 10px";
+ const pn=el("div","Das Standard-Bildmodell ist google/gemini-2.5-flash-image. Nano Banana 3 ist die Premium-Option. Bildgenerierung kann Puter-Nutzung kosten; die Kosten hängen vom Modell und deinem Konto ab. SVG-Diagramme und Wikimedia-Abbildungen werden ohne Puter-Bildgenerierung erstellt.","m",a);pn.style.margin="0 0 10px";
  const d=el("div","","card",a);el("b","Konto","",d);const em=el("div",S.email||"","m",d);em.style.margin="2px 0 8px";
  const lo=bt("Abmelden","r",d,"out");lo.onclick=out;
  const t=el("div","Tastatur: Enter sendet im KI-Coach (Umschalt+Enter für Zeilenumbruch), Esc schließt Fenster.","m",a);t.style.marginTop="14px"}
@@ -405,22 +446,40 @@ function svgWaage(L,Rr){L=L||{};Rr=Rr||{};const H=280;
   wrapT(o.t,28).slice(0,1).forEach(l=>{s+='<text x="'+(X+160)+'" y="114" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#14161f">'+esc(l)+'</text>'});
   let y=142;A(o.p).slice(0,3).forEach(p=>{s+='<circle cx="'+(X+13)+'" cy="'+(y-4)+'" r="2.5" fill="#c9a227"/>';wrapT(p,38).forEach(l=>{s+='<text x="'+(X+24)+'" y="'+y+'" font-family="Georgia,serif" font-size="13.5" fill="#333">'+esc(l)+'</text>';y+=17});y+=8})});
  return s+'</svg>'}
-function dgList(d){let l=A(d.diagramme).filter(x=>x&&x.typ);if(!l.length){if(A(d.zeitstrahl).length>1)l.push({typ:"zeitstrahl",titel:"Zeitstrahl",punkte:A(d.zeitstrahl)});if(A(d.ablauf).length>1)l.push({typ:"ablauf",titel:"Ablauf im Überblick",punkte:A(d.ablauf)})}return l.slice(0,3)}
+function dgList(d){let l=A(d.diagramme).filter(x=>x&&x.typ);if(!l.length){if(A(d.zeitstrahl).length>1)l.push({typ:"zeitstrahl",titel:"Zeitstrahl",punkte:A(d.zeitstrahl)});if(A(d.ablauf).length>1)l.push({typ:"ablauf",titel:"Ablauf im Überblick",punkte:A(d.ablauf)})}
+ const valid=x=>{const p=A(x.punkte);return x.typ==="zeitstrahl"?p.length>1:x.typ==="ablauf"||x.typ==="kette"?p.length>1:x.typ==="waage"?!!(x.links&&x.rechts):false};l=l.filter(valid).slice(0,3);
+ const points=A(d.abschnitte).slice(0,4).map((x,i)=>({l:String(x.h||"Abschnitt "+(i+1)),d:String(x.text||"").replace(/[*#`]/g,"").split(/[.!?]/)[0].slice(0,72)})).filter(x=>x.l);
+ while(l.length<2&&points.length>1){const typ=l.some(x=>x.typ==="ablauf")?"kette":"ablauf";l.push({typ,titel:typ==="kette"?"Zusammenhang der Abschnitte":"Themenübersicht",punkte:points})}
+ return l.slice(0,3)}
 function dgRender(x){const p=A(x.punkte);let s="";
  if(x.typ==="zeitstrahl"&&p.length>1)s=svgTime(p);else if(x.typ==="ablauf"&&p.length>1)s=svgFlow(p);else if(x.typ==="kette"&&p.length>1)s=svgFlow(p,"#b5543a");else if(x.typ==="waage"&&x.links&&x.rechts)s=svgWaage(x.links,x.rechts);
  return s?'<div class="dg"><h2>'+esc(x.titel||"Schaubild")+'</h2>'+s+'</div>':""}
 const blattText=d=>[d.titel,d.untertitel,d.einleitung].concat(A(d.kernbegriffe).map(k=>k.b+": "+k.d),A(d.abschnitte).map(s=>s.h+". "+s.text+(s.merke?" Merke: "+s.merke:""))).filter(Boolean).join("\n");
-const BCSS='*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}body{margin:0;background:#ece9e2;font:16px/1.65 Georgia,"Times New Roman",serif;color:#1c1b19}.bar{position:sticky;top:0;background:#14161f;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;font:14px system-ui;z-index:2}.bar button{background:#c9a227;border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:15px}.ban{background:#14161f;color:#fff;padding:34px 8% 30px;border-bottom:6px solid #c9a227}.kk{color:#c9a227;letter-spacing:.18em;text-transform:uppercase;font:700 12px system-ui}.ban h1{font-size:38px;line-height:1.1;margin:10px 0}.ban p{margin:0;color:#c8c8d4;font-style:italic}main{background:#fff;max-width:860px;margin:0 auto;padding:28px 8% 40px}h2{font-size:22px;margin:28px 0 8px;border-bottom:2px solid #c9a227;padding-bottom:4px;break-after:avoid;page-break-after:avoid}h2 i{display:inline-block;background:#14161f;color:#c9a227;width:28px;height:28px;border-radius:50%;text-align:center;font:700 15px/28px system-ui;margin-right:10px}.lead{font-size:18px;color:#333;border-left:4px solid #c9a227;padding-left:14px;break-inside:avoid;page-break-inside:avoid}p{orphans:3;widows:3}.kb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kb div{background:#f7f3e6;border-radius:8px;padding:10px 12px;font-size:14.5px;break-inside:avoid;page-break-inside:avoid}.kb b{display:block;color:#14161f}.mb{background:#fff7d6;border:1px solid #e6cf7a;border-left:5px solid #c9a227;border-radius:6px;padding:10px 14px;margin:12px 0;break-inside:avoid;page-break-inside:avoid}.mb b{display:block;font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#8a6d00}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;break-inside:avoid;page-break-inside:avoid}tr{break-inside:avoid;page-break-inside:avoid}th{background:#14161f;color:#fff;text-align:left;padding:8px 10px}td{padding:8px 10px;border-bottom:1px solid #e2ddc8}tr:nth-child(even) td{background:#faf8f0}figure{margin:16px 0;break-inside:avoid;page-break-inside:avoid}figure img{display:block;width:100%;border-radius:10px;border:1px solid #e2ddc8}figcaption{font-size:13.5px;font-style:italic;color:#555;margin-top:6px;text-align:center}.dg{break-inside:avoid;page-break-inside:avoid}.svg{display:block;width:100%;height:auto;margin:8px 0;break-inside:avoid;page-break-inside:avoid}.qz{background:#f2f4fa;border-radius:10px;padding:12px 16px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}.qz p{margin:0 0 6px;font-weight:700}.qz ol{margin:0;padding-left:22px}.sol{font-size:14px;color:#555;break-inside:avoid;page-break-inside:avoid}@page{size:A4;margin:12mm}@media print{body{background:#fff}.bar{display:none}main{padding:20px 0 0;max-width:none}.ban{padding:26px 28px}h2{break-after:avoid;page-break-after:avoid}figure,.svg,.mb,table,tr,.qz,.kb div,.lead{break-inside:avoid;page-break-inside:avoid}}@media(max-width:600px){.kb{grid-template-columns:1fr}.ban h1{font-size:28px}}';
+const BCSS='*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}body{margin:0;background:#ece9e2;font:16px/1.65 Georgia,"Times New Roman",serif;color:#1c1b19}.bar{position:sticky;top:0;background:#14161f;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;font:14px system-ui;z-index:2}.bar button{background:#c9a227;border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:15px;min-height:46px}.ban{background:#14161f;color:#fff;padding:34px 8% 30px;border-bottom:6px solid #c9a227}.kk{color:#c9a227;letter-spacing:.18em;text-transform:uppercase;font:700 12px system-ui}.ban h1{font-size:38px;line-height:1.1;margin:10px 0}.ban p{margin:0;color:#c8c8d4;font-style:italic}main{background:#fff;max-width:860px;margin:0 auto;padding:28px 8% 40px}h2{font-size:22px;margin:28px 0 8px;border-bottom:2px solid #c9a227;padding-bottom:4px;break-after:avoid;page-break-after:avoid}h2 i{display:inline-block;background:#14161f;color:#c9a227;width:28px;height:28px;border-radius:50%;text-align:center;font:700 15px/28px system-ui;margin-right:10px}.lead{font-size:18px;color:#333;border-left:4px solid #c9a227;padding-left:14px;break-inside:avoid;page-break-inside:avoid}p{orphans:3;widows:3}.kb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kb div{background:#f7f3e6;border-radius:8px;padding:10px 12px;font-size:14.5px;break-inside:avoid;page-break-inside:avoid}.kb b{display:block;color:#14161f}.mb{background:#fff7d6;border:1px solid #e6cf7a;border-left:5px solid #c9a227;border-radius:6px;padding:10px 14px;margin:12px 0;break-inside:avoid;page-break-inside:avoid}.mb b{display:block;font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#8a6d00}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;break-inside:avoid;page-break-inside:avoid}tr{break-inside:avoid;page-break-inside:avoid}th{background:#14161f;color:#fff;text-align:left;padding:8px 10px}td{padding:8px 10px;border-bottom:1px solid #e2ddc8}tr:nth-child(even) td{background:#faf8f0}figure{margin:16px 0;break-inside:avoid;page-break-inside:avoid}figure img{display:block;width:100%;border-radius:10px;border:1px solid #e2ddc8}figcaption{font-size:13.5px;font-style:italic;color:#555;margin-top:6px;text-align:center}.dg{break-inside:avoid;page-break-inside:avoid}.svg{display:block;width:100%;height:auto;margin:8px 0;break-inside:avoid;page-break-inside:avoid}.qz{background:#f2f4fa;border-radius:10px;padding:12px 16px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}.qz p{margin:0 0 6px;font-weight:700}.qz ol{margin:0;padding-left:22px}.sol{font-size:14px;color:#555;break-inside:avoid;page-break-inside:avoid}@page{size:A4;margin:12mm}@media print{body{background:#fff}.bar{display:none}main{padding:20px 0 0;max-width:none}.ban{padding:26px 28px}h2{break-after:avoid;page-break-after:avoid}figure,.svg,.mb,table,tr,.qz,.kb div,.lead{break-inside:avoid;page-break-inside:avoid}}@media(max-width:600px){.kb{grid-template-columns:1fr}.ban h1{font-size:28px}}';
+function dataUrlFromBlob(blob){return new Promise((resolve,reject)=>{const rd=new FileReader();rd.onload=()=>resolve(String(rd.result));rd.onerror=()=>reject(new Error("Bild konnte nicht gelesen werden."));rd.readAsDataURL(blob)})}
+async function toImageData(src){if(/^data:image\//i.test(String(src||"")))return src;const r=await fetch(src);if(!r.ok)throw new Error("Bild konnte nicht geladen werden.");const b=await r.blob();if(!/^image\//i.test(b.type))throw new Error("Ungültiges Bildformat.");return dataUrlFromBlob(b)}
+const commonsRelevant=t=>/(geschichte|histor|kunst|malerei|gemälde|skulpt|bildhau|architektur|antike|mittelalter|renaissance|barock|röm|griech|ägypt|krieg|revolution|biolog|zell|organ|anatom|tier|pflanz|ökolog|geograf|geograph|karte|geologie|erdkunde|fossil|evolution|medizin|botanik|landkarte|mitochondr|dna|genetik|chromosom|enzyme|photosynthese|skelett|herz|nerv|blut|muskel|kontinent|klima|vulkan|gebirge|ozean|fluss|tektonik)/i.test(String(t||""));
+function plainMeta(v){return String(v||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&#160;/g," ").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g," ").trim()}
+async function commonsIllustration(topic,subject){
+ if(!commonsRelevant(String(topic)+" "+String(subject)))return [];
+ const query=(String(topic||"")+" "+String(subject||"")).trim().split(/\s+/).slice(0,14).join(" ");
+ const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(query)+"&gsrnamespace=6&gsrlimit=10&prop=info%7Cimageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1400&inprop=url&format=json&origin=*";
+ const r=await fetch(url);if(!r.ok)throw new Error("Wikimedia-Suche nicht erreichbar.");const j=await r.json(),pages=Object.values((j.query&&j.query.pages)||{});
+ for(const page of pages){const info=(page.imageinfo||[])[0]||{},meta=info.extmetadata||{},lic=plainMeta(meta.LicenseShortName&&meta.LicenseShortName.value),artist=plainMeta(meta.Artist&&meta.Artist.value),credit=plainMeta(meta.Credit&&meta.Credit.value),title=String(page.title||"").replace(/^File:/i,"").replace(/\.[^.]+$/," ").replace(/[_]+/g," ").trim();
+  if(!info.thumburl||!/^image\//i.test(info.mime||"")||!lic)continue;
+  if(/unknown|all rights reserved|nicht angegeben/i.test(lic)||/portrait|author|writer|headshot|selfie|logo|book cover/i.test(title))continue;
+  try{const img=await toImageData(info.thumburl);const attribution=["Wikimedia Commons",lic,artist?"Urheber: "+artist:"",credit&&credit!==artist?"Nachweis: "+credit:""].filter(Boolean).join(" · ");return [{src:img,alt:title,caption:(title?title+". ":"")+attribution,page:page.fullurl||""}]}catch(e){continue}}
+ return []}
 function blattHtml(d,im,subj,bar){
- const ok=s=>/^data:image\//.test(s||"");
- const fg=i=>{const b=A(d.bilder)[i],u=b&&typeof b==="object"?String(b.u||""):"";return ok(im[i])?'<figure><img src="'+im[i]+'" alt="'+esc(u)+'">'+(u?'<figcaption>'+esc(u)+'</figcaption>':'')+'</figure>':''};
+ const items=A(im);
+ const fg=i=>{const b=items[i];if(!b||!/^data:image\//.test(String(b.src||"")))return "";const u=String(b.caption||""),link=b.page?'<a href="'+esc(b.page)+'" target="_blank" rel="noopener">Originalquelle</a>':"";return '<figure><img src="'+b.src+'" alt="'+esc(b.alt||u)+'">'+(u?'<figcaption>'+esc(u)+(link?" · "+link:"")+'</figcaption>':'')+'</figure>'};
  let h='<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.titel)+'</title><style>'+BCSS+'</style></head><body>';
  if(bar)h+='<div class="bar"><button onclick="print()">Als PDF speichern</button><span>Im Druckdialog das Ziel PDF wählen.</span></div>';
  h+='<header class="ban"><div class="kk">Lernblatt'+(subj?" · "+esc(subj):"")+'</div><h1>'+esc(d.titel)+'</h1><p>'+esc(d.untertitel)+'</p></header><main><p class="lead">'+rich(d.einleitung)+'</p>';
  if(A(d.kernbegriffe).length){h+='<h2>Kernbegriffe</h2><div class="kb">';A(d.kernbegriffe).forEach(k=>{h+='<div><b>'+esc(k.b)+'</b>'+esc(k.d)+'</div>'});h+='</div>'}
- const dgs=dgList(d),ns=A(d.abschnitte).length;let di=0;
- A(d.abschnitte).forEach((s,i)=>{h+='<section><h2><i>'+(i+1)+'</i>'+esc(s.h)+'</h2><p>'+rich(s.text)+'</p>'+(s.merke?'<div class="mb"><b>Merke</b>'+rich(s.merke)+'</div>':'')+'</section>';if(i===0)h+=fg(0);if(di<dgs.length)h+=dgRender(dgs[di++]);if(i===ns-1)h+=fg(1)});
- if(!ns)h+=fg(0)+fg(1);while(di<dgs.length)h+=dgRender(dgs[di++]);
+ const dgs=dgList(d),ns=A(d.abschnitte).length;let di=0,ii=0;
+ A(d.abschnitte).forEach((s,i)=>{h+='<section><h2><i>'+(i+1)+'</i>'+esc(s.h)+'</h2><p>'+rich(s.text)+'</p>'+(s.merke?'<div class="mb"><b>Merke</b>'+rich(s.merke)+'</div>':'')+'</section>';if(i===0&&ii<items.length)h+=fg(ii++);if(di<dgs.length)h+=dgRender(dgs[di++]);if(i===ns-1)while(ii<items.length)h+=fg(ii++)});
+ if(!ns)while(ii<items.length)h+=fg(ii++);while(di<dgs.length)h+=dgRender(dgs[di++]);
  const t=d.tabelle;if(t&&A(t.spalten).length&&A(t.zeilen).length){h+='<h2>'+esc(t.titel||"Vergleich")+'</h2><table><tr>'+A(t.spalten).map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+A(t.zeilen).map(r=>'<tr>'+A(r).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>'}
  if(A(d.quiz).length){h+='<h2>Schnell-Check</h2>';A(d.quiz).forEach((q,i)=>{h+='<div class="qz"><p>'+(i+1)+'. '+esc(q.f)+'</p><ol type="A">'+A(q.o).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'});
   h+='<p class="sol"><b>Lösungen:</b> '+A(d.quiz).map((q,i)=>(i+1)+String.fromCharCode(65+(+q.a||0))+" ("+esc(q.e)+")").join(" · ")+'</p>'}
@@ -431,21 +490,24 @@ function dlg(title){const o=el("div","","",document.body);o.id="ov2";const s=el(
 const puterLoad=()=>window.puter?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://js.puter.com/v2/";s.onload=res;s.onerror=()=>rej(new Error("Puter konnte nicht geladen werden."));document.head.append(s)});
 const IMGSTYLE="Clean minimalist editorial textbook illustration on solid off-white background (#FAF8F5), flat vector aesthetic, muted gold, slate navy and terracotta accents, crisp geometric lines, zero text, no words, no letters, no labels, no 3D render, no clutter";
 async function pimg(p){await puterLoad();const m=LS("pm")||"google/gemini-2.5-flash-image",pr=IMGSTYLE+". Subject: "+p;let im;
- try{im=await puter.ai.txt2img(pr,{model:m})}catch(e){if(m==="google/gemini-2.5-flash-image")throw e;im=await puter.ai.txt2img(pr,{model:"google/gemini-2.5-flash-image"})}return im.src}
+ try{im=await puter.ai.txt2img(pr,{model:m})}catch(e){if(m==="google/gemini-2.5-flash-image")throw e;im=await puter.ai.txt2img(pr,{model:"google/gemini-2.5-flash-image"})}return await toImageData(im.src)}
 function blatt(o){const{body}=dlg("Visuelles Lernblatt");
  const t=el("input",null,"",body);t.placeholder="Thema";t.value=o.topic||"";
  const f=el("input",null,"",body);f.placeholder="Fach";f.value=o.subject||"";
  const n=el("textarea",null,"",body);n.rows=3;n.placeholder="Eigene Unterrichtsnotizen (optional)";
- const tg=el("label","","tg",body),cb=el("input",null,"",tg);cb.type="checkbox";el("span","KI-Illustrationen mit Puter (höchstens 2, nur erklärende Konzeptbilder, Kosten über dein Puter-Konto)","m",tg);
+ const tg=el("label","","tg",body),cb=el("input",null,"",tg);cb.type="checkbox";el("span","Zusätzliche Puter-Konzeptillustrationen (optional, höchstens 2; Nutzung kann Kosten auf deinem Puter-Konto verursachen)","m",tg);
  const go=bt("Lernblatt erstellen","",body,"spark"),st=el("div","","m",body),out=el("div","","",body);
  go.onclick=()=>run(go,"Erstellt …",async()=>{
   if(!t.value.trim()){st.className="err";st.textContent="Bitte gib ein Thema ein.";return}
   st.className="m";out.textContent="";let ie="";
   try{st.textContent="Inhalte werden erstellt …";
    const lg=/Ital/.test(f.value)?"Italienisch":/Engl/.test(f.value)?"Englisch":"Deutsch";
-   const d=JSON.parse((await groq([{role:"user",content:"Erstelle den Inhalt eines visuellen Lernblatts im Magazinstil für einen Schüler der Maturaklasse. Thema: "+t.value.trim()+". Fach: "+(f.value||"allgemein")+". Sprache des Blatts: Deutsch"+(lg!=="Deutsch"?", aber Fachbegriffe und Beispiele auf "+lg:"")+"."+(n.value.trim()?" Unterrichtsnotizen des Schülers, die du berücksichtigen sollst: "+n.value.trim():"")+" Antworte ausschließlich mit JSON in diesem Format: {\"titel\":\"\",\"untertitel\":\"\",\"einleitung\":\"3 bis 4 Sätze\",\"kernbegriffe\":[{\"b\":\"Begriff\",\"d\":\"kurze Erklärung\"}] (5 bis 6),\"abschnitte\":[{\"h\":\"Überschrift\",\"text\":\"ein bis zwei Absätze, **fett** für Kernbegriffe\",\"merke\":\"ein Merksatz oder leer\"}] (3 bis 4),\"tabelle\":{\"titel\":\"\",\"spalten\":[2 bis 4 Spalten],\"zeilen\":[[...]] (3 bis 5 Zeilen)} oder null,\"diagramme\":[{\"typ\":\"zeitstrahl, ablauf, kette oder waage\",\"titel\":\"\"}] (2 bis 3 Einträge, Formate siehe unten),\"quiz\":[{\"f\":\"Frage\",\"o\":[\"A\",\"B\",\"C\"],\"a\":0,\"e\":\"kurze Erklärung\"}] (genau 4),\"bilder\":[{\"p\":\"englische Beschreibung nur des Motivs und der Komposition mit konkreten Objekten, niemals mit Text, Zahlen, Buchstaben oder Beschriftungen im Bild\",\"u\":\"deutsche Bildunterschrift, die erklärt, was zu sehen ist\"}] (0 bis 2, oft besser leer)}. Formate der Diagramme: {\"typ\":\"zeitstrahl\",\"titel\":\"\",\"punkte\":[{\"t\":\"Jahr\",\"l\":\"Ereignis\"}]} mit 4 bis 7 Punkten; {\"typ\":\"ablauf\",\"titel\":\"\",\"punkte\":[{\"l\":\"Schritt\",\"d\":\"Kurzbeschreibung\"}]} mit 3 bis 6 Punkten; {\"typ\":\"kette\",\"titel\":\"\",\"punkte\":[{\"l\":\"Ursache oder Folge\",\"d\":\"Kurzbeschreibung\"}]} mit 3 bis 6 Punkten, jeder Punkt führt zum nächsten; {\"typ\":\"waage\",\"titel\":\"\",\"links\":{\"t\":\"Begriff\",\"p\":[\"Stichwort\"]},\"rechts\":{\"t\":\"Begriff\",\"p\":[\"Stichwort\"]}} mit je 2 bis 3 Stichworten. Wähle nur Diagrammtypen, die zum Thema passen, und halte alle Beschriftungen kurz (höchstens 4 Wörter). Das Blatt soll insgesamt 3 bis 5 Visualisierungen enthalten: 2 bis 3 Diagramme und höchstens 2 Bilder. STRENGE BILDREGEL: Erzeuge niemals Dekobilder, also keine Autorenbilder, Porträts, allgemeinen Stimmungsszenen oder Illustrationen, die nur schmücken. Ein Bild ist nur erlaubt, wenn es ein abstraktes Konzept, einen Aufbau oder ein Modell visuell erklärt, das sich nicht schon durch die Diagramme darstellen lässt. Im Zweifel gib ein leeres Array zurück. Alle Erklärungen gehören in Text und Bildunterschriften, nie in das Bild selbst. "+FMT}],{json:true})).trim());
-   const im=[];
-   if(cb.checked&&A(d.bilder).length){for(let i=0;i<Math.min(2,d.bilder.length);i++){st.textContent="Illustration "+(i+1)+" wird erzeugt …";const b=d.bilder[i],pp=b&&typeof b==="object"?b.p:b;if(!pp)break;try{im.push(await pimg(String(pp)))}catch(e){ie="Illustrationen waren nicht möglich ("+emsg(e)+"). Das Blatt entsteht ohne Bilder.";break}}}
+   const d=JSON.parse((await groq([{role:"user",content:"Erstelle den Inhalt eines visuellen Lernblatts im Magazinstil für einen Schüler der Maturaklasse. Thema: "+t.value.trim()+". Fach: "+(f.value||"allgemein")+". Sprache des Blatts: Deutsch"+(lg!=="Deutsch"?", aber Fachbegriffe und Beispiele auf "+lg:"")+"."+(n.value.trim()?" Unterrichtsnotizen des Schülers, die du berücksichtigen sollst: "+n.value.trim():"")+" Antworte ausschließlich mit JSON in diesem Format: {\"titel\":\"\",\"untertitel\":\"\",\"einleitung\":\"3 bis 4 Sätze\",\"kernbegriffe\":[{\"b\":\"Begriff\",\"d\":\"kurze Erklärung\"}] (5 bis 6),\"abschnitte\":[{\"h\":\"Überschrift\",\"text\":\"ein bis zwei Absätze, **fett** für Kernbegriffe\",\"merke\":\"ein Merksatz oder leer\"}] (3 bis 4),\"tabelle\":{\"titel\":\"\",\"spalten\":[2 bis 4 Spalten],\"zeilen\":[[...]] (3 bis 5 Zeilen)} oder null,\"diagramme\":[{\"typ\":\"zeitstrahl, ablauf, kette oder waage\",\"titel\":\"\"}] (genau 3 Einträge, Formate siehe unten),\"quiz\":[{\"f\":\"Frage\",\"o\":[\"A\",\"B\",\"C\"],\"a\":0,\"e\":\"kurze Erklärung\"}] (genau 4),\"bilder\":[{\"p\":\"englische Beschreibung nur des Motivs und der Komposition mit konkreten Objekten, niemals mit Text, Zahlen, Buchstaben oder Beschriftungen im Bild\",\"u\":\"deutsche Bildunterschrift, die erklärt, was zu sehen ist\"}] (0 bis 2, oft besser leer)}. Formate der Diagramme: {\"typ\":\"zeitstrahl\",\"titel\":\"\",\"punkte\":[{\"t\":\"Jahr\",\"l\":\"Ereignis\"}]} mit 4 bis 7 Punkten; {\"typ\":\"ablauf\",\"titel\":\"\",\"punkte\":[{\"l\":\"Schritt\",\"d\":\"Kurzbeschreibung\"}]} mit 3 bis 6 Punkten; {\"typ\":\"kette\",\"titel\":\"\",\"punkte\":[{\"l\":\"Ursache oder Folge\",\"d\":\"Kurzbeschreibung\"}]} mit 3 bis 6 Punkten, jeder Punkt führt zum nächsten; {\"typ\":\"waage\",\"titel\":\"\",\"links\":{\"t\":\"Begriff\",\"p\":[\"Stichwort\"]},\"rechts\":{\"t\":\"Begriff\",\"p\":[\"Stichwort\"]}} mit je 2 bis 3 Stichworten. Wähle nur Diagrammtypen, die zum Thema passen, und halte alle Beschriftungen kurz (höchstens 4 Wörter). Erzeuge genau 3 fachlich sinnvolle SVG-Diagramme. Das fertige Blatt soll insgesamt höchstens 5 Visualisierungen enthalten. Plane niemals reine Dekobilder, Autorenbilder, Porträts oder Stimmungsszenen. Bilder sind nur dann zulässig, wenn sie einen realen fachlichen Gegenstand, ein biologisches oder geografisches Objekt, ein historisches Artefakt oder ein komplexes Modell erklären. STRENGE BILDREGEL: Erzeuge niemals Dekobilder, also keine Autorenbilder, Porträts, allgemeinen Stimmungsszenen oder Illustrationen, die nur schmücken. Ein Bild ist nur erlaubt, wenn es ein abstraktes Konzept, einen Aufbau oder ein Modell visuell erklärt, das sich nicht schon durch die Diagramme darstellen lässt. Im Zweifel gib ein leeres Array zurück. Alle Erklärungen gehören in Text und Bildunterschriften, nie in das Bild selbst. "+FMT}],{json:true})).trim());
+   const im=[],svgCount=dgList(d).length;let commons=[];
+   try{st.textContent="Passende freie Fachabbildungen werden gesucht …";commons=await commonsIllustration(t.value.trim(),f.value.trim())}catch(e){ie="Wikimedia-Abbildungen waren nicht erreichbar; das Lernblatt wird mit den SVG-Diagrammen fortgesetzt."}
+   commons.slice(0,1).forEach(x=>im.push(x));
+   const room=Math.max(0,Math.min(2,5-svgCount-im.length));
+   if(cb.checked&&A(d.bilder).length&&room){for(let i=0;i<Math.min(room,d.bilder.length);i++){st.textContent="Erklärende Konzeptillustration "+(i+1)+" wird erzeugt …";const b=d.bilder[i],pp=b&&typeof b==="object"?b.p:b;if(!pp)break;try{const src=await pimg(String(pp));im.push({src,alt:String(b.u||"Konzeptillustration"),caption:String(b.u||"Konzeptionelle Lehrbuchillustration")})}catch(e){ie=(ie?ie+" ":"")+"Puter-Illustrationen waren nicht möglich ("+emsg(e)+").";break}}}
    const sj=f.value.trim(),html=blattHtml(d,im,sj,false),full=blattHtml(d,im,sj,true);
    st.className=ie?"err":"ok";st.textContent=ie||"Fertig. Prüfe die Vorschau.";
    const fr=el("iframe","","fr",out);fr.setAttribute("sandbox","");fr.srcdoc=html;
@@ -611,7 +673,7 @@ function mSim(a){
 
 
 function render(){
- ttsStop();
+ ttsStop();if(tab!=="chat"&&speechRecorder&&speechRecorder.state==="recording")speechRecorder.stop();
  document.querySelectorAll("#ov").forEach(x=>x.remove());
  const a=$("#app"),n=$("#nav");a.textContent="";n.textContent="";a.className=an?"an":"";an=false;
  if(!S){n.hidden=true;login(a);return}
